@@ -1,8 +1,22 @@
 .voo {
   position: relative;
   z-index: 1;
-  height: calc(var(--telas, 15.4) * 100svh);
+  height: calc(var(--telas, 4) * 100svh);
   background: var(--noite);
+}
+
+/* Diretriz do Hero: transição antes do load e controle direto via JS após body.loaded */
+#hero-content-group {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  will-change: opacity, transform;
+}
+
+body.loaded #hero-content-group {
+  opacity: 1;
+  transform: translateY(0);
+  transition: none;
 }
 
 .voo__palco {

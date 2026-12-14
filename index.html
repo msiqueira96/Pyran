@@ -10,29 +10,33 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href="/img/pyran/croqui-abertura.jpg" />
-    <link rel="preload" as="image" href="/frames/fotos/0001.jpg" />
+    <link rel="preload" as="image" href="/frames/desktop/0001.webp" />
     <style>
       html {
         background: #050a18;
       }
-      html:not(.is-pronta),
-      html:not(.is-pronta) body {
-        overflow: hidden;
-      }
       body {
         margin: 0;
         background: #081b44;
+        overflow: hidden;
+      }
+      body.loaded {
+        overflow-y: auto;
       }
       .carga {
         position: fixed;
         inset: 0;
-        z-index: 110;
-        display: grid;
-        place-items: center;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
         background: #050a18;
+        transition: opacity 0.65s ease-out, visibility 0.65s;
       }
       .carga__arco {
-        width: clamp(46px, 4vw, 56px);
+        width: clamp(54px, 4.8vw, 68px);
         aspect-ratio: 56 / 76;
       }
       .carga__arco svg {
@@ -51,6 +55,25 @@
         transform-origin: center bottom;
         transform: scaleY(0);
       }
+      .carga__progresso {
+        width: 14rem;
+        height: 2px;
+        background: rgba(212, 241, 249, 0.16);
+        overflow: hidden;
+      }
+      #progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #1b6fd4, #5cc2f7);
+        transition: width 100ms ease-out;
+      }
+      #loading-text {
+        margin: 0;
+        font-family: var(--sans, system-ui, sans-serif);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        color: rgba(212, 241, 249, 0.72);
+      }
       .carga__croqui {
         position: fixed;
         inset: 0;
@@ -64,8 +87,8 @@
     </style>
   </head>
   <body>
-    <!-- Camada 1: Loading fiel ao Nook (contorno do arco → preenchimento sólido → abre para o croqui) -->
-    <div class="carga" data-carga aria-hidden="true">
+    <!-- Camada 1: Loading estilo Nook sincronizado com os 99 frames -->
+    <div id="loader" class="carga" data-carga aria-hidden="true">
       <div class="carga__arco">
         <svg viewBox="0 0 56 76" fill="none">
           <defs>
@@ -99,6 +122,10 @@
           />
         </svg>
       </div>
+      <div class="carga__progresso">
+        <div id="progress-bar"></div>
+      </div>
+      <p id="loading-text">0%</p>
     </div>
 
     <!-- Camada 2: Croqui arquitetônico que aparece em 00:03 e dissolve no quarto fotorrealista -->
@@ -133,18 +160,18 @@
         <div class="voo__palco">
           <picture class="voo__poster" aria-hidden="true">
             <img
-              src="/frames/fotos/0001.jpg"
+              src="/frames/desktop/0001.webp"
               alt=""
-              width="1376"
-              height="768"
+              width="1920"
+              height="1080"
               decoding="async"
               fetchpriority="high"
             />
           </picture>
-          <canvas class="voo__tela" aria-hidden="true"></canvas>
+          <canvas id="hero-canvas" class="voo__tela" aria-hidden="true"></canvas>
           <div class="voo__veu" aria-hidden="true"></div>
           <div class="voo__textos">
-            <div class="marco marco--hero is-antes" data-de="0" inert>
+            <div id="hero-content-group" class="marco marco--hero is-antes" data-de="0" inert>
               <h1 class="marco__titulo">
                 <span class="wipe"><span>Espaços pensados</span></span>
                 <span class="wipe wipe--2"><span>nos detalhes.</span></span>
@@ -153,45 +180,34 @@
                 Arquitetura de interiores sob medida, da planta à marcenaria.
               </p>
               <p class="marco__legenda">
-                <b>Suíte contemporânea</b>
-                <span>Linho natural · madeira e palhinha · iluminação quente</span>
+                <b>Chegada e leitura</b>
+                <span>Luminária em arco · poltronas em couro e linho · luz natural</span>
               </p>
             </div>
 
-            <div class="marco is-antes" data-de="2.5" inert>
+            <div class="marco is-antes" data-de="0.41" inert>
               <h2 class="marco__titulo">Proporção, conforto e calma.</h2>
               <p class="marco__linha">
-                Cabeceira estofada, papel de parede tramado e luz indireta.
+                Cabeceira estofada, arte abstrata e arandelas lineares quentes.
               </p>
               <p class="marco__legenda">
                 <b>Área de descanso</b>
-                <span>Paleta neutra · abajures em pedra e palha natural</span>
+                <span>Paleta neutra · enxoval natural · iluminação indireta</span>
               </p>
             </div>
 
-            <div class="marco is-antes" data-de="5.5" inert>
-              <h2 class="marco__titulo">Marcenaria do piso ao teto.</h2>
+            <div class="marco is-antes" data-de="0.64" inert>
+              <h2 class="marco__titulo">Marcenaria e circulação fluida.</h2>
               <p class="marco__linha">
-                Armários em madeira e palhinha que emolduram o acesso.
+                Estante piso-teto em madeira e porta em vidro escuro.
               </p>
               <p class="marco__legenda">
-                <b>Armários integrados</b>
-                <span>Nogueira natural · palhinha · portas rentes à parede</span>
+                <b>Estante e acesso</b>
+                <span>Nogueira natural · nichos iluminados · perfil preto fosco</span>
               </p>
             </div>
 
-            <div class="marco is-antes" data-de="8.5" inert>
-              <h2 class="marco__titulo">Luz natural e leitura do espaço.</h2>
-              <p class="marco__linha">
-                Painéis greige foscos, quadros botânicos e cortina de linho.
-              </p>
-              <p class="marco__legenda">
-                <b>Circulação e painel</b>
-                <span>Acabamento fosco · luz natural filtrada</span>
-              </p>
-            </div>
-
-            <div class="marco is-antes" data-de="11.2" inert>
+            <div class="marco is-antes" data-de="0.86" inert>
               <h2 class="marco__titulo">Seu projeto, nossa paixão.</h2>
               <p class="marco__linha">
                 Converse com Djhone Fernandes e tire o seu espaço do papel.
@@ -243,17 +259,17 @@
           <article class="casa entra">
             <div class="foto casa__foto">
               <img
-                src="/img/pyran/quarto-cama.jpg"
-                alt="Projeto de arquitetura de interiores com cabeceira estofada, linho natural e iluminação quente"
-                width="1376"
-                height="768"
+                src="/img/pyran/casa-patio-croqui.jpg"
+                alt="Croqui arquitetônico da residência com pátio central, piscina e árvore"
+                width="960"
+                height="1280"
                 loading="lazy"
                 decoding="async"
               />
             </div>
             <div class="casa__meta">
-              <h3 class="casa__nome">Arquitetura de Interiores</h3>
-              <p class="casa__dados">Layout · marcenaria · iluminação</p>
+              <h3 class="casa__nome">Estudo e Croqui</h3>
+              <p class="casa__dados">Conceito · layout · volumetria</p>
             </div>
           </article>
 

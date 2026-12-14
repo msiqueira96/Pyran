@@ -1,8 +1,0 @@
-{
-  "name": "previz-casa",
-  "private": true,
-  "type": "module",
-  "scripts": { "dev": "vite --port 5190", "grava": "node grava.mjs" },
-  "dependencies": { "three": "0.186.1" },
-  "devDependencies": { "vite": "7.1.12", "playwright": "1.58.2" }
-}

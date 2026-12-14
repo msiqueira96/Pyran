@@ -1,6 +1,6 @@
 .condominio {
   z-index: 2;
-  margin-top: -100svh;
+  margin-top: 0;
   border-radius: var(--raio-folha) var(--raio-folha) 0 0;
   padding-top: clamp(96px, 12vw, 156px);
 }

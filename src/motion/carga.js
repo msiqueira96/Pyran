@@ -1,31 +1,34 @@
-// Loader fiel à referência do Nook (00:01 → 00:05), sem nenhum salto ou flash no refresh:
-//   00:01 — contorno fino branco do arco se desenha continuamente em rAF (0 → 100%);
-//   00:02 — arco preenche sólido de azul PYRAN de baixo para cima;
-//   00:03 — entra o croqui arquitetônico limpo;
-//   00:04 — croqui dissolve no quarto fotorrealista enquanto o wipe em blocos revela o título.
+// Loader estilo Nook sincronizado com o pré-carregamento dos 99 frames (0% → 100%)
+// com abertura ampliada e dramática: arco fino → preenchimento PYRAN → portal ampliado para o croqui → quarto real.
 import { lenis, reduzido } from './rolagem.js';
 
-const DUR_TRACO = 680; // ms mínimos para o desenho do arco ficar sempre fluido, mesmo em cache
-const TETO = 12000;
+const DUR_TRACO = 950;
+const TETO = 18000;
 
 export function carga(f) {
   const el = document.querySelector('[data-carga]');
   const croqui = document.querySelector('[data-croqui]');
   const html = document.documentElement;
+  const body = document.body;
+
   if (!el) {
     croqui?.remove();
     html.classList.add('is-pronta');
+    body.classList.add('loaded');
+    body.style.overflowY = 'auto';
     dispatchEvent(new Event('pyran:pronta'));
     return;
   }
 
   const traco = el.querySelector('[data-traco]');
+  const progressBar = document.getElementById('progress-bar');
+  const loadingText = document.getElementById('loading-text');
   html.classList.add('is-carregando');
   lenis?.stop();
 
   const croquiPronto = croqui?.decode ? croqui.decode().catch(() => {}) : Promise.resolve();
 
-  let alvo = 0.15;
+  let alvo = 0.04;
   let atual = 0;
   let carregado = false;
   let aberto = false;
@@ -34,12 +37,12 @@ export function carga(f) {
   if (f) {
     f.aoCarregar = (n, total) => {
       if (!total) return;
-      alvo = Math.max(alvo, Math.min(0.95, n / Math.ceil(total / 2)));
+      alvo = Math.max(alvo, Math.min(1, n / total));
     };
   }
 
   const pronto = Promise.all([
-    f?.metade ?? Promise.resolve(),
+    f?.primeiro ?? Promise.resolve(),
     document.fonts?.ready ?? Promise.resolve(),
     croquiPronto,
   ]);
@@ -57,6 +60,8 @@ export function carga(f) {
     if (reduzido()) {
       html.classList.remove('is-carregando');
       html.classList.add('is-pronta');
+      body.classList.add('loaded');
+      body.style.overflowY = 'auto';
       lenis?.start();
       dispatchEvent(new Event('pyran:pronta'));
       el.remove();
@@ -64,40 +69,41 @@ export function carga(f) {
       return;
     }
 
-    // 00:02 — arco preenche sólido de azul PYRAN
+    // Fase 2: arco preenche sólido de azul PYRAN de baixo para cima
     html.classList.add('is-cheio');
 
-    // 00:03 — cortina abre revelando o croqui arquitetônico
+    // Fase 3: abertura ampliada e imersiva revelando o croqui arquitetônico
     setTimeout(() => {
       html.classList.add('is-croqui');
 
-      // 00:04 — croqui dissolve no quarto fotorrealista + dispara o wipe do título
+      // Fase 4: croqui dissolve no frame 0001.webp liberando o scroll e o título
       setTimeout(() => {
         html.classList.remove('is-carregando');
         html.classList.add('is-pronta');
+        body.classList.add('loaded');
+        body.style.overflowY = 'auto';
         lenis?.start();
         dispatchEvent(new Event('pyran:pronta'));
-      }, 640);
+      }, 950);
 
       setTimeout(() => {
         el.remove();
         croqui?.remove();
-      }, 1650);
-    }, 500);
+      }, 2200);
+    }, 620);
   }
 
-  // Desenha o traço do arco em 60 fps contínuos via rAF (nunca salta nem volta atrás)
   function passo(agora) {
     const tempo = Math.min(1, (agora - t0) / DUR_TRACO);
-    // Curva suave (ease-out) para o avanço mínimo do desenho do arco
     const curvaTempo = 1 - Math.pow(1 - tempo, 2.2);
-    const limite = carregado ? curvaTempo : Math.min(alvo, curvaTempo * 0.9);
-    atual += (limite - atual) * 0.22;
+    const limite = carregado ? curvaTempo : Math.min(alvo, curvaTempo * 0.92);
+    atual += (limite - atual) * 0.2;
     if (carregado && tempo >= 1 && atual > 0.992) atual = 1;
 
-    if (traco) {
-      traco.style.strokeDashoffset = (100 * (1 - atual)).toFixed(2);
-    }
+    const percent = Math.floor(atual * 100);
+    if (traco) traco.style.strokeDashoffset = (100 * (1 - atual)).toFixed(2);
+    if (progressBar) progressBar.style.width = `${percent}%`;
+    if (loadingText) loadingText.textContent = `${percent}%`;
 
     if (carregado && atual >= 1) {
       conclui();

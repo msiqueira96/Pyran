@@ -63,23 +63,26 @@ a {
   outline-offset: 3px;
 }
 
-/* Loader fiel à referência do Nook (00:01 arco fino → 00:02 preenchimento sólido → 00:03 croqui → 00:04 quarto real + wipe) */
+/* Loader estilo Nook com abertura ampliada e progress bar sincronizada aos 99 frames */
 .carga {
   position: fixed;
   inset: 0;
-  z-index: 110;
-  display: grid;
-  place-items: center;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
   background: #050a18;
-  transition: opacity 0.55s var(--entra), visibility 0.55s var(--entra);
+  transition: opacity 0.65s ease-out, visibility 0.65s;
 }
 
 .carga__arco {
-  width: clamp(46px, 4vw, 56px);
+  width: clamp(54px, 4.8vw, 68px);
   aspect-ratio: 56 / 76;
   transition:
-    transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 0.4s var(--entra);
+    transform 1.15s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.55s var(--entra) 0.35s;
   will-change: transform, opacity;
 }
 
@@ -101,11 +104,16 @@ a {
   transform-origin: center bottom;
   transform: scaleY(0);
   transition:
-    transform 0.44s var(--entra),
-    opacity 0.14s linear;
+    transform 0.52s var(--entra),
+    opacity 0.16s linear;
 }
 
-/* 00:02 — arco preenche sólido de cor */
+.carga__progresso,
+#loading-text {
+  transition: opacity 0.3s var(--entra);
+}
+
+/* Fase 2: arco preenche sólido de azul PYRAN */
 html.is-cheio .carga__traco {
   stroke-dashoffset: 0;
   opacity: 0;
@@ -116,7 +124,12 @@ html.is-cheio .carga__cheio {
   transform: scaleY(1);
 }
 
-/* 00:03 — cortina preta abre revelando o croqui arquitetônico */
+html.is-cheio .carga__progresso,
+html.is-cheio #loading-text {
+  opacity: 0;
+}
+
+/* Fase 3: abertura ampliada do portal revelando o croqui arquitetônico */
 html.is-croqui .carga {
   opacity: 0;
   visibility: hidden;
@@ -124,11 +137,11 @@ html.is-croqui .carga {
 }
 
 html.is-croqui .carga__arco {
-  transform: scale(1.6);
+  transform: scale(18);
   opacity: 0;
 }
 
-/* Camada do croqui arquitetônico: fica logo abaixo da .carga (z-index 105) e dissolve no quarto fotorrealista */
+/* Camada do croqui arquitetônico: entra em zoom amplo e assenta antes de dissolver no frame 0001.webp */
 .carga__croqui {
   position: fixed;
   inset: 0;
@@ -137,11 +150,11 @@ html.is-croqui .carga__arco {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.045);
+  transform: scale(1.14);
   pointer-events: none;
   transition:
-    opacity 0.52s var(--entra),
-    transform 1.15s var(--entra);
+    opacity 0.65s var(--entra),
+    transform 1.4s var(--entra);
   will-change: opacity, transform;
 }
 
@@ -152,10 +165,10 @@ html.is-croqui .carga__croqui {
 
 html.is-pronta .carga__croqui {
   opacity: 0;
-  transform: scale(1.015);
+  transform: scale(1.02);
   transition:
-    opacity 0.72s var(--entra),
-    transform 0.9s var(--entra);
+    opacity 0.85s var(--entra),
+    transform 1.1s var(--entra);
 }
 
 /* Botões */
