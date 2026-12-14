@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PYRAN — Arquitetura e Urbanismo · Djhone Fernandes</title>
+    <meta
+      name="description"
+      content="PYRAN Arquitetura e Urbanismo por Djhone Fernandes. Projetos de arquitetura de interiores, residenciais e comerciais sob medida."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/img/pyran/croqui-abertura.jpg" />
+    <link rel="preload" as="image" href="/frames/fotos/0001.jpg" />
+    <style>
+      html {
+        background: #050a18;
+      }
+      html:not(.is-pronta),
+      html:not(.is-pronta) body {
+        overflow: hidden;
+      }
+      body {
+        margin: 0;
+        background: #081b44;
+      }
+      .carga {
+        position: fixed;
+        inset: 0;
+        z-index: 110;
+        display: grid;
+        place-items: center;
+        background: #050a18;
+      }
+      .carga__arco {
+        width: clamp(46px, 4vw, 56px);
+        aspect-ratio: 56 / 76;
+      }
+      .carga__arco svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .carga__traco {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+      }
+      .carga__cheio {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        transform: scaleY(0);
+      }
+      .carga__croqui {
+        position: fixed;
+        inset: 0;
+        z-index: 105;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Camada 1: Loading fiel ao Nook (contorno do arco → preenchimento sólido → abre para o croqui) -->
+    <div class="carga" data-carga aria-hidden="true">
+      <div class="carga__arco">
+        <svg viewBox="0 0 56 76" fill="none">
+          <defs>
+            <linearGradient id="pyran-arco-fill" x1="28" y1="6" x2="28" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5cc2f7" />
+              <stop offset="100%" stop-color="#1b6fd4" />
+            </linearGradient>
+            <clipPath id="pyran-arco-clip">
+              <path d="M 8 70 L 8 28 A 20 20 0 0 1 48 28 L 48 70 Z" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#pyran-arco-clip)">
+            <rect
+              class="carga__cheio"
+              x="0"
+              y="0"
+              width="56"
+              height="76"
+              fill="url(#pyran-arco-fill)"
+            />
+          </g>
+          <path
+            class="carga__traco"
+            data-traco
+            d="M 8 70 L 8 28 A 20 20 0 0 1 48 28 L 48 70"
+            stroke="#eef6fb"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            pathLength="100"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Camada 2: Croqui arquitetônico que aparece em 00:03 e dissolve no quarto fotorrealista -->
+    <img
+      class="carga__croqui"
+      data-croqui
+      src="/img/pyran/croqui-abertura.jpg"
+      alt=""
+      aria-hidden="true"
+      width="1376"
+      height="768"
+      decoding="async"
+      fetchpriority="high"
+    />
+
+    <header class="nav" data-nav>
+      <a class="nav__marca" href="#topo" aria-label="PYRAN Arquitetura e Urbanismo — voltar ao topo">
+        <img
+          class="nav__logo"
+          src="/img/logo-pyran.svg"
+          alt=""
+          width="28"
+          height="26"
+        />
+        <span>PYRAN</span>
+      </a>
+      <a class="nav__cta" href="#contato">Agendar conversa</a>
+    </header>
+
+    <main>
+      <section class="voo" id="topo" data-voo>
+        <div class="voo__palco">
+          <picture class="voo__poster" aria-hidden="true">
+            <img
+              src="/frames/fotos/0001.jpg"
+              alt=""
+              width="1376"
+              height="768"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+          <canvas class="voo__tela" aria-hidden="true"></canvas>
+          <div class="voo__veu" aria-hidden="true"></div>
+          <div class="voo__textos">
+            <div class="marco marco--hero is-antes" data-de="0" inert>
+              <h1 class="marco__titulo">
+                <span class="wipe"><span>Espaços pensados</span></span>
+                <span class="wipe wipe--2"><span>nos detalhes.</span></span>
+              </h1>
+              <p class="marco__linha">
+                Arquitetura de interiores sob medida, da planta à marcenaria.
+              </p>
+              <p class="marco__legenda">
+                <b>Suíte contemporânea</b>
+                <span>Linho natural · madeira e palhinha · iluminação quente</span>
+              </p>
+            </div>
+
+            <div class="marco is-antes" data-de="2.5" inert>
+              <h2 class="marco__titulo">Proporção, conforto e calma.</h2>
+              <p class="marco__linha">
+                Cabeceira estofada, papel de parede tramado e luz indireta.
+              </p>
+              <p class="marco__legenda">
+                <b>Área de descanso</b>
+                <span>Paleta neutra · abajures em pedra e palha natural</span>
+              </p>
+            </div>
+
+            <div class="marco is-antes" data-de="5.5" inert>
+              <h2 class="marco__titulo">Marcenaria do piso ao teto.</h2>
+              <p class="marco__linha">
+                Armários em madeira e palhinha que emolduram o acesso.
+              </p>
+              <p class="marco__legenda">
+                <b>Armários integrados</b>
+                <span>Nogueira natural · palhinha · portas rentes à parede</span>
+              </p>
+            </div>
+
+            <div class="marco is-antes" data-de="8.5" inert>
+              <h2 class="marco__titulo">Luz natural e leitura do espaço.</h2>
+              <p class="marco__linha">
+                Painéis greige foscos, quadros botânicos e cortina de linho.
+              </p>
+              <p class="marco__legenda">
+                <b>Circulação e painel</b>
+                <span>Acabamento fosco · luz natural filtrada</span>
+              </p>
+            </div>
+
+            <div class="marco is-antes" data-de="11.2" inert>
+              <h2 class="marco__titulo">Seu projeto, nossa paixão.</h2>
+              <p class="marco__linha">
+                Converse com Djhone Fernandes e tire o seu espaço do papel.
+              </p>
+              <div class="marco__acao">
+                <a class="btn btn--claro" href="#contato">Agendar conversa</a>
+              </div>
+              <p class="marco__legenda">
+                <b>PYRAN</b>
+                <span>Arquitetura e Urbanismo · Djhone Fernandes</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao condominio" id="escritorio" data-clara>
+        <div class="secao__topo entra">
+          <h2 class="secao__titulo condominio__titulo">
+            Arquitetura pensada para quem vive o espaço.
+          </h2>
+          <p class="secao__sub">
+            A PYRAN Arquitetura e Urbanismo, conduzida por Djhone Fernandes,
+            desenvolve projetos de interiores, residenciais e comerciais sob
+            medida.
+          </p>
+        </div>
+        <div class="foto condominio__foto entra">
+          <img
+            src="/img/condominio-aereo.webp"
+            alt="Imagem provisória de arquitetura contemporânea integrada à paisagem"
+            width="1664"
+            height="555"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
+
+      <section class="secao casas" id="atuacao">
+        <div class="secao__topo entra">
+          <h2 class="secao__titulo">Duas frentes, o mesmo olhar.</h2>
+          <p class="secao__sub">
+            Do desenho arquitetônico completo ao detalhamento fino de cada
+            ambiente interno.
+          </p>
+        </div>
+        <div class="casas__grade">
+          <article class="casa entra">
+            <div class="foto casa__foto">
+              <img
+                src="/img/pyran/quarto-cama.jpg"
+                alt="Projeto de arquitetura de interiores com cabeceira estofada, linho natural e iluminação quente"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="casa__meta">
+              <h3 class="casa__nome">Arquitetura de Interiores</h3>
+              <p class="casa__dados">Layout · marcenaria · iluminação</p>
+            </div>
+          </article>
+
+          <article class="casa entra">
+            <div class="foto casa__foto">
+              <img
+                src="/img/casa-patio.webp"
+                alt="Imagem provisória representando projeto arquitetônico residencial completo"
+                width="1200"
+                height="1320"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="casa__meta">
+              <h3 class="casa__nome">Arquitetura e Urbanismo</h3>
+              <p class="casa__dados">Estudo · executivo · acompanhamento</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="secao mata" id="assinatura">
+        <h2 class="mata__frase entra">
+          Seu projeto, nossa paixão. Conte com a nossa expertise para construir
+          o futuro.
+        </h2>
+        <div class="foto mata__foto entra">
+          <img
+            src="/img/pyran/quarto-recanto.jpg"
+            alt="Recanto de leitura com poltronas claras em linho, janela iluminada e armário de madeira com palhinha"
+            width="1376"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
+
+      <section class="secao dentro" id="projetos">
+        <div class="secao__topo entra">
+          <h2 class="secao__titulo">Cada ambiente nasce no detalhe.</h2>
+          <p class="secao__sub">
+            Texturas naturais, marcenaria precisa e iluminação acolhedora em
+            cada ângulo da suíte.
+          </p>
+        </div>
+
+        <div class="dentro__grade">
+          <div class="dentro__item dentro__item--larga-1 entra">
+            <figure class="dentro__figura" data-paralaxe="-1">
+              <div class="foto dentro__foto dentro__foto--larga">
+                <img
+                  src="/img/pyran/quarto-cama.jpg"
+                  alt="Eixo central da suíte com cabeceira estofada, papel de parede em linho e abajures tramados"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="dentro__legenda">Cabeceira e iluminação quente</figcaption>
+            </figure>
+          </div>
+
+          <div class="dentro__item dentro__item--alta-1 entra">
+            <figure class="dentro__figura" data-paralaxe="1">
+              <div class="foto dentro__foto dentro__foto--alta">
+                <img
+                  src="/img/pyran/quarto-armarios.jpg"
+                  alt="Armários piso-teto em nogueira e palhinha natural ladeando o acesso em painel greige"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="dentro__legenda">Marcenaria em palhinha</figcaption>
+            </figure>
+          </div>
+
+          <div class="dentro__item dentro__item--alta-2 entra">
+            <figure class="dentro__figura" data-paralaxe="-1">
+              <div class="foto dentro__foto dentro__foto--alta">
+                <img
+                  src="/img/pyran/quarto-estar.jpg"
+                  alt="Parede em painel greige fosco com quadros botânicos e cortina de linho junto à janela"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="dentro__legenda">Painéis e luz natural</figcaption>
+            </figure>
+          </div>
+
+          <div class="dentro__item dentro__item--larga-2 entra">
+            <figure class="dentro__figura" data-paralaxe="1">
+              <div class="foto dentro__foto dentro__foto--larga">
+                <img
+                  src="/img/pyran/quarto-recanto.jpg"
+                  alt="Recanto de leitura junto à janela com duas poltronas claras e vaso de vidro"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="dentro__legenda">Recanto de leitura</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao visita" id="contato">
+        <div class="secao__topo entra">
+          <h2 class="secao__titulo visita__titulo">
+            Vamos conversar sobre o seu projeto.
+          </h2>
+          <p class="secao__sub">
+            Atendimento direto com Djhone Fernandes pelo WhatsApp (11)
+            99400-9369 ou por e-mail.
+          </p>
+        </div>
+
+        <div class="visita__caixa entra">
+          <form class="visita__form" data-form novalidate>
+            <input
+              class="visita__campo"
+              type="text"
+              name="nome"
+              placeholder="Seu nome"
+              aria-label="Seu nome"
+              autocomplete="name"
+              required
+            />
+            <input
+              class="visita__campo"
+              type="tel"
+              name="whatsapp"
+              inputmode="numeric"
+              placeholder="WhatsApp com DDD"
+              aria-label="WhatsApp com DDD"
+              autocomplete="tel"
+              maxlength="15"
+              required
+            />
+            <div class="visita__select-wrap">
+              <select
+                class="visita__campo visita__select"
+                name="projeto"
+                aria-label="Tipo de projeto"
+                required
+              >
+                <option value="" selected disabled>Tipo de projeto</option>
+                <option value="Arquitetura de interiores">
+                  Arquitetura de interiores
+                </option>
+                <option value="Projeto residencial">Projeto residencial</option>
+                <option value="Projeto comercial">Projeto comercial</option>
+                <option value="Reforma completa">Reforma completa</option>
+              </select>
+            </div>
+            <button class="btn btn--claro visita__btn" type="submit">
+              Agendar conversa
+            </button>
+          </form>
+          <p class="visita__aviso" data-aviso role="alert" aria-live="polite"></p>
+          <div class="visita__ok" data-ok role="status" aria-live="polite" hidden>
+            <p class="visita__ok-texto" data-ok-texto></p>
+            <a
+              class="btn btn--claro visita__whats"
+              data-whats
+              href="https://wa.me/5511994009369"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Continuar no WhatsApp</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__topo">
+        <div class="rodape__links">
+          <a class="rodape__link" href="mailto:djhone.fernandes@gmail.com"
+            >djhone.fernandes@gmail.com</a
+          >
+          <a
+            class="rodape__link"
+            href="https://wa.me/5511994009369"
+            target="_blank"
+            rel="noopener noreferrer"
+            >(11) 99400-9369</a
+          >
+          <a class="rodape__link" href="#topo">Voltar ao topo</a>
+        </div>
+        <p class="rodape__nota">
+          PYRAN — Arquitetura e Urbanismo · Djhone Fernandes
+        </p>
+      </div>
+      <p class="rodape__marca" aria-hidden="true">PYRAN</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

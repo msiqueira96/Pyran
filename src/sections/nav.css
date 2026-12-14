@@ -1,0 +1,126 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(16px, 2vw, 22px) var(--gutter);
+  color: var(--sobre);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.4s var(--entra),
+    color 0.4s var(--entra),
+    border-color 0.4s var(--entra),
+    backdrop-filter 0.4s var(--entra);
+}
+
+.nav.is-clara {
+  color: var(--tinta);
+  background: rgba(8, 27, 68, 0.86);
+  border-bottom-color: var(--fio);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nav__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 560;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  transition: opacity 0.28s var(--entra);
+}
+
+.nav__logo {
+  width: 28px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--sobre);
+  background: rgba(8, 27, 68, 0.36);
+  border: 1px solid rgba(212, 241, 249, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background-color 0.28s var(--entra),
+    color 0.28s var(--entra),
+    border-color 0.28s var(--entra),
+    transform 0.22s var(--entra);
+}
+
+.nav__cta:active {
+  transform: scale(0.96);
+}
+
+.nav.is-clara .nav__cta {
+  color: var(--pagina);
+  background: var(--sobre);
+  border-color: var(--sobre);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (hover: hover) {
+  html:not(.is-scrolling) .nav__marca:hover {
+    opacity: 0.68;
+  }
+
+  html:not(.is-scrolling) .nav__cta:hover {
+    background: var(--sobre);
+    border-color: var(--sobre);
+    color: var(--pagina);
+  }
+
+  html:not(.is-scrolling) .nav.is-clara .nav__cta:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--pagina);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 14px var(--gutter);
+  }
+
+  .nav__marca {
+    gap: 8px;
+    font-size: 18px;
+  }
+
+  .nav__logo {
+    width: 24px;
+  }
+
+  .nav__cta {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav__marca,
+  .nav__cta {
+    transition: none !important;
+  }
+}

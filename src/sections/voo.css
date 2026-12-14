@@ -1,0 +1,313 @@
+.voo {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--telas, 15.4) * 100svh);
+  background: var(--noite);
+}
+
+.voo__palco {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--noite);
+}
+
+.voo__poster,
+.voo__tela,
+.voo__veu,
+.voo__textos {
+  position: absolute;
+  inset: 0;
+}
+
+.voo__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.voo.is-vivo .voo__poster {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.voo__tela {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.voo__veu {
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 16, 43, 0.56) 0%, rgba(4, 16, 43, 0) 60%),
+    linear-gradient(0deg, rgba(4, 16, 43, 0.5) 0%, rgba(4, 16, 43, 0) 36%),
+    radial-gradient(ellipse 48% 36% at 0% 100%, rgba(4, 16, 43, 0.42) 0%, rgba(4, 16, 43, 0) 75%);
+}
+
+.voo__tela,
+.voo__textos {
+  opacity: 1;
+  transition: opacity 0.6s var(--entra);
+}
+
+.voo.is-saltando .voo__tela,
+.voo.is-saltando .voo__textos {
+  opacity: 0;
+  transition: opacity 0.22s var(--sai);
+}
+
+.voo.is-acendendo .voo__tela,
+.voo.is-acendendo .voo__textos {
+  opacity: 1;
+  transition: opacity 0.6s var(--entra);
+}
+
+.voo__textos {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: clamp(104px, 15svh, 150px) var(--gutter) 0;
+  color: var(--sobre);
+  pointer-events: none;
+}
+
+.marco {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 1120px;
+  text-align: center;
+  visibility: hidden;
+  transition: visibility 0s linear 0.4s;
+}
+
+.marco.is-in {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.marco > * {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 0.24s var(--sai),
+    transform 0.24s var(--sai);
+}
+
+.marco.is-antes > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.marco.is-in > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.9s var(--entra) 0.3s,
+    transform 1s var(--entra) 0.3s;
+}
+
+.marco.is-in > :nth-child(2) {
+  transition-delay: 0.4s, 0.4s;
+}
+
+.marco.is-in > :nth-child(3) {
+  transition-delay: 0.5s, 0.5s;
+}
+
+.marco.is-in > :nth-child(4) {
+  transition-delay: 0.6s, 0.6s;
+}
+
+.voo.is-imediato .marco,
+.voo.is-imediato .marco > * {
+  transition: none !important;
+}
+
+.marco__titulo {
+  margin: 0 auto;
+  font-size: var(--f-voo);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(14, 11, 8, 0.26);
+}
+
+/* Wipe em blocos arquitetônicos do título de abertura (idêntico a 00:04 → 00:05 do Nook) */
+.wipe {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  padding: 0 0.06em;
+}
+
+.wipe > span {
+  display: inline-block;
+  opacity: 0;
+}
+
+.wipe::after {
+  content: '';
+  position: absolute;
+  inset: 0.06em 0 0.04em;
+  background: var(--sobre);
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.marco--hero:not(.is-hero-feito).is-in .marco__titulo {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.12s linear 0s;
+}
+
+.marco--hero:not(.is-hero-feito).is-in .wipe > span {
+  animation: wipe-texto 0.78s var(--entra) 0.14s both;
+}
+
+.marco--hero:not(.is-hero-feito).is-in .wipe::after {
+  animation: wipe-bloco 0.88s cubic-bezier(0.77, 0, 0.175, 1) 0.14s both;
+}
+
+.marco--hero:not(.is-hero-feito).is-in .wipe--2 > span {
+  animation-delay: 0.28s;
+}
+
+.marco--hero:not(.is-hero-feito).is-in .wipe--2::after {
+  animation-delay: 0.28s;
+}
+
+.marco--hero.is-hero-feito .wipe > span {
+  opacity: 1;
+  animation: none;
+}
+
+.marco--hero.is-hero-feito .wipe::after {
+  display: none;
+}
+
+.voo.is-imediato .wipe > span {
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+.voo.is-imediato .wipe::after {
+  animation: none !important;
+  transform: scaleX(0) !important;
+}
+
+@keyframes wipe-bloco {
+  0% {
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  42% {
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+  54% {
+    transform-origin: right center;
+    transform: scaleX(1);
+  }
+  100% {
+    transform-origin: right center;
+    transform: scaleX(0);
+  }
+}
+
+@keyframes wipe-texto {
+  0%,
+  44% {
+    opacity: 0;
+  }
+  48%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.marco__linha {
+  margin: clamp(12px, 1.4svh, 18px) auto 0;
+  max-width: 48ch;
+  font-size: var(--f-linha);
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(248, 244, 236, 0.9);
+  text-wrap: balance;
+  text-shadow: 0 1px 16px rgba(14, 11, 8, 0.34);
+}
+
+.marco__acao {
+  margin-top: clamp(20px, 2.8svh, 30px);
+}
+
+.marco.is-in .marco__acao {
+  pointer-events: auto;
+}
+
+.marco__legenda {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(24px, 5svh, 44px);
+  margin: 0;
+  text-align: left;
+  font-size: var(--f-legenda);
+  line-height: 1.4;
+  text-shadow: 0 1px 14px rgba(14, 11, 8, 0.42);
+}
+
+.marco__legenda b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: calc(var(--f-legenda) + 1.5px);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  color: var(--sobre);
+}
+
+.marco__legenda span {
+  display: block;
+  font-weight: 400;
+  color: rgba(248, 244, 236, 0.8);
+}
+
+@media (max-width: 640px) {
+  .voo__textos {
+    padding-top: clamp(92px, 13svh, 128px);
+  }
+
+  .marco__linha {
+    max-width: 34ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voo__tela,
+  .voo__textos,
+  .marco,
+  .marco > * {
+    transition: none !important;
+  }
+
+  .marco > *,
+  .marco.is-antes > * {
+    transform: none !important;
+  }
+
+  .wipe > span {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .wipe::after {
+    display: none !important;
+  }
+}

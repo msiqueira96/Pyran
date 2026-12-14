@@ -1,0 +1,298 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--noite);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+html.is-carregando,
+html.is-carregando body {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--pagina);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+img,
+picture,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gelo);
+  outline-offset: 3px;
+}
+
+/* Loader fiel à referência do Nook (00:01 arco fino → 00:02 preenchimento sólido → 00:03 croqui → 00:04 quarto real + wipe) */
+.carga {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  background: #050a18;
+  transition: opacity 0.55s var(--entra), visibility 0.55s var(--entra);
+}
+
+.carga__arco {
+  width: clamp(46px, 4vw, 56px);
+  aspect-ratio: 56 / 76;
+  transition:
+    transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.4s var(--entra);
+  will-change: transform, opacity;
+}
+
+.carga__arco svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.carga__traco {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: opacity 0.24s var(--entra);
+}
+
+.carga__cheio {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: scaleY(0);
+  transition:
+    transform 0.44s var(--entra),
+    opacity 0.14s linear;
+}
+
+/* 00:02 — arco preenche sólido de cor */
+html.is-cheio .carga__traco {
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+
+html.is-cheio .carga__cheio {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* 00:03 — cortina preta abre revelando o croqui arquitetônico */
+html.is-croqui .carga {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.is-croqui .carga__arco {
+  transform: scale(1.6);
+  opacity: 0;
+}
+
+/* Camada do croqui arquitetônico: fica logo abaixo da .carga (z-index 105) e dissolve no quarto fotorrealista */
+.carga__croqui {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.045);
+  pointer-events: none;
+  transition:
+    opacity 0.52s var(--entra),
+    transform 1.15s var(--entra);
+  will-change: opacity, transform;
+}
+
+html.is-croqui .carga__croqui {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html.is-pronta .carga__croqui {
+  opacity: 0;
+  transform: scale(1.015);
+  transition:
+    opacity 0.72s var(--entra),
+    transform 0.9s var(--entra);
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.28s var(--entra),
+    color 0.28s var(--entra),
+    border-color 0.28s var(--entra),
+    box-shadow 0.32s var(--entra),
+    transform 0.22s var(--entra),
+    opacity 0.28s var(--entra);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--claro {
+  background: var(--sobre);
+  color: var(--pagina);
+}
+
+.btn--escuro {
+  background: var(--pagina);
+  color: var(--sobre);
+  border-color: var(--fio);
+}
+
+@media (hover: hover) {
+  html:not(.is-scrolling) .btn--claro:hover {
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  html:not(.is-scrolling) .btn--escuro:hover {
+    background: var(--pagina-2);
+    border-color: rgba(212, 241, 249, 0.36);
+  }
+}
+
+/* Entradas por marco */
+.entra {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--entra), transform 1s var(--entra);
+}
+
+.entra.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Barra de rolagem customizada */
+.barra {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  width: 18px;
+  padding: 10px 5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--entra);
+}
+
+.barra.is-visivel,
+.barra.is-arrastando {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.barra__trilha {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.barra__polegar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  min-height: 36px;
+  border-radius: 999px;
+  background: rgba(212, 241, 249, 0.42);
+  box-shadow: 0 0 0 1px rgba(4, 16, 43, 0.28);
+  cursor: grab;
+  transition:
+    width 0.2s var(--entra),
+    background-color 0.25s var(--entra);
+}
+
+@media (hover: hover) {
+  .barra:hover .barra__polegar,
+  .barra.is-arrastando .barra__polegar {
+    width: 6px;
+    background: rgba(212, 241, 249, 0.78);
+  }
+}
+
+.barra.is-arrastando .barra__polegar {
+  cursor: grabbing;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .barra {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carga,
+  .carga__arco,
+  .carga__traco,
+  .carga__cheio,
+  .carga__croqui,
+  .entra,
+  .btn {
+    transition: none !important;
+  }
+
+  .entra {
+    opacity: 1;
+    transform: none;
+  }
+}

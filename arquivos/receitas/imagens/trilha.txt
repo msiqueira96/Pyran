@@ -1,0 +1,5 @@
+Style shared by the whole series: photographic architectural photography of a Brazilian high-end residential development in the Atlantic forest, golden hour with a low warm sun (#f2b56b highlights, long soft shadows), dense green tropical forest and rolling blue-green hills behind. Architecture: single-story modernist houses with one thin white flat concrete roof slab with deep overhangs, floor-to-ceiling frameless glass, freijó wood panels (#8f5b34), pale travertine floors and terraces (#e9e0d0), dark blue pools. Calm, controlled, expensive, natural colors, no HDR look, no people, no text, no logos, no watermarks. Match the light, materials and color of the attached reference frames.
+
+Subject: no house in sight. A raised boardwalk trail of freijó wood planks, about 1.2 m wide with no railing, curving gently into dense Atlantic forest at golden hour. Low warm sunbeams cross the frame through the canopy, ferns and large leaves on both sides, a small clear stream passing under the boardwalk in the middle distance. Eye-level, calm, quiet.
+
+Generate one image in wide 16:9 landscape.

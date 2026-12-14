@@ -1,0 +1,58 @@
+.casas__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.4vw, 18px);
+  max-width: var(--larga);
+  margin: 0 auto;
+}
+
+.casa {
+  display: flex;
+  flex-direction: column;
+}
+
+.casa__foto {
+  aspect-ratio: 10 / 11;
+}
+
+.casa__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.casa__nome {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--tinta);
+}
+
+.casa__dados {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--tinta-2);
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .casas__grade {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .casa__meta {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .casa__dados {
+    text-align: left;
+  }
+}
