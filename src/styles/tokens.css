@@ -1,28 +1,126 @@
 :root {
+  /* Paleta PYRAN aplicada aos papéis semânticos da referência */
   --pagina: #081b44;
   --pagina-2: #0d2559;
-  --fio: rgba(212, 241, 249, 0.16);
-  --tinta: #eef6fb;
+  --fio: rgb(212 241 249 / 0.16);
+  --tinta: #081b44;
+  --tinta-rgb: 8 27 68;
   --tinta-2: #99b8d4;
   --noite: #04102b;
+  --noite-rgb: 4 16 43;
+  --noite-2: #0b1c45;
+  --noite-profunda: #061331;
   --sobre: #f2f8fc;
   --gelo: #d4f1f9;
   --erro: #ef836b;
 
-  --sans: 'Urbanist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --papel: #f4f3ef;
+  --papel-2: #ffffff;
+  --papel-3: #e6e4de;
+  --apoio: #4c5b73;
+  --cinza: #8896ab;
+  --claro: #f2f8fc;
+  --claro-rgb: 242 248 252;
+  --apoio-noite: #a8c2dc;
+  --cinza-noite: #6f8cb0;
+  --metal: #5cc2f7;
+  --metal-claro: #d4f1f9;
+  --metal-escuro: #1b6fd4;
 
-  --f-voo: clamp(36px, 3.3vw + 10px, 78px);
-  --f-h2: clamp(32px, 2vw + 16px, 52px);
-  --f-frase: clamp(30px, 2.4vw + 14px, 60px);
+  --folha: #f4f3ef;
+  --folha-2: #eae8e2;
+  --folha-card: #ffffff;
+  --folha-borda: rgb(8 27 68 / 0.1);
+  --tinta-escura: #081b44;
+  --tinta-suave: #56657c;
+  --tinta-mutada: #8d9bb0;
+
+  /* Tipografia PYRAN: Bebas Neue para títulos display e Urbanist Variable para leitura */
+  --sans: 'Urbanist Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --texto: var(--sans);
+  --display: 'Bebas Neue', var(--sans);
+
+  /* Unidades proporcionais (--u para cena/topo, --su para seções editoriais) */
+  --u: min(calc(100vw / 1440), calc(100svh / 810), 1.5px);
+  --su: min(1px, calc(100vw / 1280));
+  --m: clamp(20px, 3.4vw, 52px);
+  --ms: max(20px, calc(80 * var(--su)));
+  --largura: 1280px;
+  --folga: calc(140 * var(--su));
+  --sangra: max(var(--ms), calc((100vw - var(--largura)) / 2));
+
+  /* Escala do Motion Hero (preservada) */
+  --f-voo: clamp(46px, 4.4vw + 12px, 96px);
+  --f-h2: clamp(38px, 2.8vw + 16px, 66px);
+  --f-frase: clamp(36px, 3vw + 14px, 70px);
   --f-sub: clamp(15px, 0.2vw + 14px, 17px);
   --f-linha: clamp(15px, 0.45vw + 11px, 20px);
   --f-legenda: clamp(13px, 0.2vw + 11px, 15px);
+
+  /* Escala editorial das seções da referência (calibrada para Bebas Neue + Urbanist) */
+  --t-titulo: calc(68 * var(--su));
+  --t-sub: calc(21 * var(--su));
+  --t-corpo: calc(16.5 * var(--su));
+  --t-menor: calc(14.5 * var(--su));
+  --t-rotulo: max(11px, calc(12 * var(--su)));
+  --t-numero: calc(52 * var(--su));
 
   --raio: clamp(12px, 1.2vw, 18px);
   --raio-folha: clamp(20px, 2vw, 32px);
   --gutter: clamp(16px, 2.6vw, 36px);
   --larga: 1180px;
+  --r-foto: calc(28 * var(--su));
+  --r-cartao: calc(20 * var(--su));
+  --r-peca: calc(14 * var(--su));
 
+  /* Curvas e tempos */
   --entra: cubic-bezier(0.16, 1, 0.3, 1);
   --sai: cubic-bezier(0.55, 0, 0.75, 0.2);
+  --sai-ref: cubic-bezier(0.22, 1, 0.36, 1);
+  --vai: cubic-bezier(0.65, 0, 0.35, 1);
+  --mola: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --dur-s: 0.32s;
+  --dur-m: 0.65s;
+  --dur-l: 1.05s;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --u: calc(100vw / 390);
+    --su: min(1px, calc(100vw / 390));
+    --m: 20px;
+    --ms: 20px;
+    --folga: calc(84 * var(--su));
+    --t-titulo: calc(44 * var(--su));
+    --t-sub: calc(19 * var(--su));
+    --t-corpo: calc(15.5 * var(--su));
+    --t-menor: calc(14.5 * var(--su));
+    --t-rotulo: max(11px, calc(12 * var(--su)));
+    --t-numero: calc(40 * var(--su));
+    --r-foto: calc(22 * var(--su));
+    --r-cartao: calc(18 * var(--su));
+  }
+}
+
+/* Superfícies alternadas */
+.s-papel {
+  --fg: var(--tinta);
+  --fg-rgb: var(--tinta-rgb);
+  --fg-2: var(--apoio);
+  --fg-3: var(--cinza);
+  --fio: rgb(var(--tinta-rgb) / 0.14);
+  --bg: var(--papel);
+  --cartao: var(--papel-2);
+  --sobre-fg: var(--claro);
+}
+
+.s-noite {
+  --fg: var(--claro);
+  --fg-rgb: var(--claro-rgb);
+  --fg-2: var(--apoio-noite);
+  --fg-3: var(--cinza-noite);
+  --fio: rgb(var(--claro-rgb) / 0.16);
+  --bg: var(--noite);
+  --cartao: var(--noite-2);
+  --sobre-fg: var(--tinta);
 }

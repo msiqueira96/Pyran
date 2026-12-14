@@ -1,7 +1,7 @@
 .voo {
   position: relative;
   z-index: 1;
-  height: calc(var(--telas, 4) * 100svh);
+  height: calc(var(--telas, 5) * 100svh);
   background: var(--noite);
 }
 
@@ -32,9 +32,17 @@ body.loaded #hero-content-group {
 .voo__poster,
 .voo__tela,
 .voo__veu,
-.voo__textos {
+.voo__textos,
+.voo__escuro {
   position: absolute;
   inset: 0;
+}
+
+.voo__escuro {
+  z-index: 3;
+  background: #04102b;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .voo__poster img {
@@ -58,9 +66,9 @@ body.loaded #hero-content-group {
 .voo__veu {
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(4, 16, 43, 0.56) 0%, rgba(4, 16, 43, 0) 60%),
-    linear-gradient(0deg, rgba(4, 16, 43, 0.5) 0%, rgba(4, 16, 43, 0) 36%),
-    radial-gradient(ellipse 48% 36% at 0% 100%, rgba(4, 16, 43, 0.42) 0%, rgba(4, 16, 43, 0) 75%);
+    linear-gradient(90deg, rgba(4, 16, 43, 0.56) 0%, rgba(4, 16, 43, 0.28) 44%, rgba(4, 16, 43, 0) 64%),
+    linear-gradient(180deg, rgba(4, 16, 43, 0.34) 0%, rgba(4, 16, 43, 0.08) 28%, rgba(4, 16, 43, 0.32) 55%, rgba(4, 16, 43, 0.64) 100%),
+    radial-gradient(ellipse 52% 38% at 0% 100%, rgba(4, 16, 43, 0.52) 0%, rgba(4, 16, 43, 0) 75%);
 }
 
 .voo__tela,
@@ -83,9 +91,9 @@ body.loaded #hero-content-group {
 
 .voo__textos {
   display: grid;
-  align-items: start;
+  align-items: stretch;
   justify-items: center;
-  padding: clamp(104px, 15svh, 150px) var(--gutter) 0;
+  padding: 0 var(--gutter);
   color: var(--sobre);
   pointer-events: none;
 }
@@ -93,10 +101,50 @@ body.loaded #hero-content-group {
 .marco {
   grid-area: 1 / 1;
   width: 100%;
-  max-width: 1120px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   visibility: hidden;
-  transition: visibility 0s linear 0.4s;
+  transition: visibility 0s linear 0.22s;
+}
+
+.marco__centro {
+  width: 100%;
+  max-width: 1120px;
+}
+
+/* Demarcação 1: Marco 0 sobre a parede à esquerda da porta */
+.marco--hero {
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding-bottom: clamp(60px, 10svh, 110px);
+}
+
+.marco--hero .marco__centro {
+  max-width: min(56vw, 660px);
+}
+
+.marco--hero .marco__titulo,
+.marco--hero .marco__linha {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Demarcação 2 e 3: Marcos do meio na faixa centro-inferior (abaixo dos quadros, sobre a cama) */
+.marco--1,
+.marco--2 {
+  justify-content: flex-start;
+  padding-top: clamp(260px, 43svh, 430px);
+}
+
+/* Demarcação 4: Marco final na faixa inferior (título, subtítulo e botão abaixo) */
+.marco--3 {
+  justify-content: flex-end;
+  padding-bottom: clamp(72px, 12svh, 130px);
 }
 
 .marco.is-in {
@@ -104,52 +152,57 @@ body.loaded #hero-content-group {
   transition: visibility 0s linear 0s;
 }
 
-.marco > * {
+.marco__centro > *,
+.marco__legenda {
   opacity: 0;
-  transform: translateY(-12px);
+  transform: translateY(-10px);
   transition:
-    opacity 0.24s var(--sai),
-    transform 0.24s var(--sai);
+    opacity 0.18s var(--sai),
+    transform 0.18s var(--sai);
 }
 
-.marco.is-antes > * {
+.marco.is-antes .marco__centro > *,
+.marco.is-antes .marco__legenda {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
 }
 
-.marco.is-in > * {
+.marco.is-in .marco__centro > *,
+.marco.is-in .marco__legenda {
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity 0.9s var(--entra) 0.3s,
-    transform 1s var(--entra) 0.3s;
+    opacity 0.55s var(--entra) 0.14s,
+    transform 0.65s var(--entra) 0.14s;
 }
 
-.marco.is-in > :nth-child(2) {
-  transition-delay: 0.4s, 0.4s;
+.marco.is-in .marco__centro > :nth-child(2) {
+  transition-delay: 0.22s, 0.22s;
 }
 
-.marco.is-in > :nth-child(3) {
-  transition-delay: 0.5s, 0.5s;
+.marco.is-in .marco__centro > :nth-child(3) {
+  transition-delay: 0.3s, 0.3s;
 }
 
-.marco.is-in > :nth-child(4) {
-  transition-delay: 0.6s, 0.6s;
+.marco.is-in .marco__legenda {
+  transition-delay: 0.26s, 0.26s;
 }
 
 .voo.is-imediato .marco,
-.voo.is-imediato .marco > * {
+.voo.is-imediato .marco__centro > *,
+.voo.is-imediato .marco__legenda {
   transition: none !important;
 }
 
 .marco__titulo {
   margin: 0 auto;
+  font-family: var(--display);
   font-size: var(--f-voo);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
+  letter-spacing: 0.025em;
+  line-height: 0.94;
   text-wrap: balance;
-  text-shadow: 0 2px 24px rgba(14, 11, 8, 0.26);
+  text-shadow: 0 2px 28px rgba(4, 16, 43, 0.45);
 }
 
 /* Wipe em blocos arquitetônicos do título de abertura (idêntico a 00:04 → 00:05 do Nook) */
@@ -293,9 +346,31 @@ body.loaded #hero-content-group {
   color: rgba(248, 244, 236, 0.8);
 }
 
-@media (max-width: 640px) {
-  .voo__textos {
-    padding-top: clamp(92px, 13svh, 128px);
+@media (max-width: 760px) {
+  .marco--hero {
+    align-items: center;
+    text-align: center;
+    padding-bottom: clamp(72px, 12svh, 120px);
+  }
+
+  .marco--hero .marco__centro {
+    max-width: 100%;
+  }
+
+  .marco--hero .marco__titulo,
+  .marco--hero .marco__linha {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .marco--1,
+  .marco--2 {
+    justify-content: center;
+    padding-top: 12svh;
+  }
+
+  .marco--3 {
+    padding-bottom: clamp(96px, 15svh, 140px);
   }
 
   .marco__linha {
@@ -307,12 +382,15 @@ body.loaded #hero-content-group {
   .voo__tela,
   .voo__textos,
   .marco,
-  .marco > * {
+  .marco__centro > *,
+  .marco__legenda {
     transition: none !important;
   }
 
-  .marco > *,
-  .marco.is-antes > * {
+  .marco__centro > *,
+  .marco__legenda,
+  .marco.is-antes .marco__centro > *,
+  .marco.is-antes .marco__legenda {
     transform: none !important;
   }
 

@@ -1,0 +1,287 @@
+/* Topo flutuante com cápsula transparente no hero e barra escura fora dele */
+.topo {
+  --alt: 40px;
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  padding: 20px calc(var(--m) - 1px) 0;
+  padding-right: calc(var(--m) - 1px + var(--barra, 0px));
+  color: var(--claro);
+  pointer-events: none;
+  transition: transform 0.6s var(--sai-ref), padding 0.6s var(--sai-ref);
+}
+
+.topo__barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-inline: auto;
+  max-width: 100%;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  pointer-events: auto;
+  transition:
+    background-color 0.5s var(--sai-ref),
+    border-color 0.5s var(--sai-ref),
+    max-width 0.6s var(--sai-ref),
+    padding 0.6s var(--sai-ref),
+    box-shadow 0.5s var(--sai-ref);
+}
+
+/* ── marca ── */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  justify-self: start;
+  border-radius: 999px;
+}
+
+.marca__selo {
+  display: block;
+  flex: none;
+  width: 34px;
+  height: auto;
+  transition: width 0.6s var(--sai-ref), transform 0.8s var(--sai-ref);
+}
+
+.marca__nome {
+  display: grid;
+  gap: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marca__linha {
+  font: 400 22px / 0.9 var(--display);
+  letter-spacing: 0.14em;
+}
+
+.marca__sub {
+  font: 400 9.5px / 1 var(--texto);
+  letter-spacing: 0.44em;
+  opacity: 0.78;
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .marca:hover .marca__selo {
+  transform: scale(1.06);
+}
+
+/* ── cápsula de links com realce deslizante ── */
+.topo__nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--alt);
+  padding: 0 5px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  background: rgb(4 16 43 / 0.28);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  transition: background-color 0.5s var(--sai-ref), border-color 0.5s var(--sai-ref), height 0.6s var(--sai-ref);
+}
+
+.topo__nav a {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 30px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font: 400 14px / 1 var(--texto);
+  white-space: nowrap;
+  color: rgb(var(--claro-rgb) / 0.86);
+  transition: color var(--dur-s) var(--sai-ref);
+}
+
+.topo__nav a.aqui,
+:where(html:not(.toque)) .topo__nav a:hover {
+  color: var(--claro);
+}
+
+.topo__nav a:active {
+  color: var(--metal-claro);
+}
+
+.topo__realce {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--rl, 0px);
+  height: 30px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  transform: translate3d(var(--rx, 0px), -50%, 0);
+  opacity: var(--ro, 0);
+  transition: transform 0.55s var(--sai-ref), width 0.55s var(--sai-ref), opacity 0.35s var(--sai-ref);
+}
+
+/* ── CTA e botão menu ── */
+.topo__fim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+
+.topo__cta {
+  height: var(--alt);
+  padding: 0 14px 0 18px;
+  gap: 10px;
+  font-size: 14px;
+  transition:
+    transform var(--dur-s) var(--sai-ref),
+    box-shadow var(--dur-m) var(--sai-ref),
+    height 0.6s var(--sai-ref);
+}
+
+.topo__cta .botao__seta {
+  width: 18px;
+  height: 18px;
+}
+
+.topo__menu {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--alt);
+  height: var(--alt);
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.36);
+  background: rgb(4 16 43 / 0.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--claro);
+  transition:
+    background-color var(--dur-s) var(--sai-ref),
+    color var(--dur-s) var(--sai-ref),
+    border-color var(--dur-s) var(--sai-ref),
+    transform var(--dur-s) var(--sai-ref),
+    width 0.6s var(--sai-ref),
+    height 0.6s var(--sai-ref);
+}
+
+.topo__menu .ic {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--dur-m) var(--sai-ref);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .topo__menu:hover {
+  background: var(--claro);
+  color: var(--tinta);
+  border-color: var(--claro);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .topo__menu:hover .ic {
+  transform: scaleX(0.78);
+}
+
+.topo__menu:active,
+.topo__menu.tocado {
+  transform: scale(0.92);
+}
+
+/* ── Fora do hero: barra escura flutuante ── */
+.topo--solto {
+  padding-top: 12px;
+}
+
+.topo--solto .topo__barra {
+  max-width: calc(var(--largura) + 26px);
+  padding: 6px 6px 6px 14px;
+  background: rgb(var(--noite-rgb) / 0.88);
+  border-color: rgb(255 255 255 / 0.14);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 16px 40px -22px rgb(0 0 0 / 0.55);
+}
+
+.topo--solto .marca__selo {
+  width: 30px;
+}
+
+.topo--solto .topo__nav {
+  background: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.topo--solto .topo__menu {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.topo--some:not(:has(:focus-visible)) {
+  transform: translate3d(0, -190%, 0);
+}
+
+/* Entrada depois do loader Nook */
+html.js:not(.sem-entrada) .topo {
+  opacity: 0;
+  transform: translate3d(0, -20px, 0);
+}
+
+html.js:not(.sem-entrada) .topo.entrou {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s var(--sai-ref) 0.1s, transform 1s var(--sai-ref) 0.1s, padding 0.6s var(--sai-ref);
+}
+
+html.js:not(.sem-entrada) .topo.entrou.topo--some:not(:has(:focus-visible)) {
+  transform: translate3d(0, -190%, 0);
+  transition: transform 0.6s var(--sai-ref), padding 0.6s var(--sai-ref);
+}
+
+@media (max-width: 1179px) {
+  .topo__nav {
+    display: none;
+  }
+
+  .topo__barra {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (max-width: 899px) {
+  .topo {
+    --alt: 42px;
+    padding: 12px calc(var(--m) - 1px) 0;
+    padding-right: calc(var(--m) - 1px);
+  }
+
+  .topo__cta {
+    display: none;
+  }
+
+  .marca__selo {
+    width: 32px;
+  }
+
+  .marca__linha {
+    font-size: 19px;
+  }
+
+  .topo--solto {
+    --alt: 40px;
+    padding: 8px 12px 0;
+  }
+
+  .topo--solto .topo__barra {
+    padding: 5px 5px 5px 12px;
+  }
+
+  .topo--solto .topo__nav,
+  .topo--solto .topo__menu,
+  .topo__menu,
+  .topo--solto .topo__barra {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

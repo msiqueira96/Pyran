@@ -1,0 +1,250 @@
+<!-- Painel de leitura lateral da referência com templates de áreas e estudos da PYRAN -->
+<dialog class="folha folha--leitura" id="painel" aria-label="Leitura">
+  <div class="folha__fundo" data-fecha></div>
+  <div class="folha__painel painel s-papel" data-lenis-prevent>
+    <button class="seta painel__fecha" type="button" data-fecha aria-label="Fechar">
+      <svg class="ic" aria-hidden="true"><use href="#i-fechar"/></svg>
+    </button>
+    <div class="painel__corpo" data-painel-corpo></div>
+  </div>
+</dialog>
+
+<template data-painel="area-interiores">
+  <figure class="foto painel__foto"><img src="/img/pyran/quarto-cama.webp" width="1280" height="720" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Área de atuação</p>
+    <h2 class="painel__titulo">Arquitetura de Interiores</h2>
+    <p class="texto">Projetos pensados para a rotina real: planta funcional, iluminação cênica e natural, paleta de texturas duráveis e escolha precisa de mobiliário.</p>
+    <h3 class="rotulo painel__sub">Do que cuidamos</h3>
+    <ul class="painel__lista">
+      <li>Estudo de layout e fluxos de circulação</li>
+      <li>Projeto luminotécnico e automação residencial</li>
+      <li>Especificação de pedras, revestimentos e tecidos</li>
+      <li>Curadoria de mobiliário solto e peças de arte</li>
+      <li>Caderno executivo completo para orçamentos sem margem de dúvida</li>
+    </ul>
+    <div class="painel__quem">
+      <img src="/img/logo-pyran.svg" width="60" height="56" alt="" decoding="async" />
+      <p><strong>Djhone Fernandes</strong><span>Arquiteto e urbanista · Direção criativa</span></p>
+    </div>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Arquitetura de Interiores">
+        <span class="botao__txt">Falar sobre esta área</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="area-residencial">
+  <figure class="foto painel__foto"><img src="/img/casa-patio.webp" width="1200" height="1320" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Área de atuação</p>
+    <h2 class="painel__titulo">Arquitetura Residencial</h2>
+    <p class="texto">Casas desenhadas para o terreno, aproveitando insolação, ventilação cruzada e a relação entre ambientes internos, varandas e paisagismo.</p>
+    <h3 class="rotulo painel__sub">Do que cuidamos</h3>
+    <ul class="painel__lista">
+      <li>Análise topográfica e orientação solar do lote</li>
+      <li>Anteprojeto volumétrico e maquetes fotorrealistas</li>
+      <li>Aprovação legal junto a prefeituras e condomínios</li>
+      <li>Compatibilização com engenharia estrutural e instalações</li>
+      <li>Visitas técnicas ao longo da construção</li>
+    </ul>
+    <div class="painel__quem">
+      <img src="/img/logo-pyran.svg" width="60" height="56" alt="" decoding="async" />
+      <p><strong>Djhone Fernandes</strong><span>Arquiteto e urbanista · Direção criativa</span></p>
+    </div>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Arquitetura Residencial">
+        <span class="botao__txt">Falar sobre esta área</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="area-croqui">
+  <figure class="foto painel__foto"><img src="/img/pyran/casa-patio-croqui.webp" width="864" height="1152" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Área de atuação</p>
+    <h2 class="painel__titulo">Estudo e Croqui</h2>
+    <p class="texto">Antes de investir em obras ou aprovações longas, traduzimos o programa de necessidades em partido arquitetônico claro e mensurável.</p>
+    <h3 class="rotulo painel__sub">Do que cuidamos</h3>
+    <ul class="painel__lista">
+      <li>Diagnóstico de terrenos ou imóveis antes da compra</li>
+      <li>Estudos de viabilidade construtiva e aproveitamento</li>
+      <li>Croquis de implantação e organização espacial</li>
+      <li>Estimativa preliminar de escopo e fases da obra</li>
+    </ul>
+    <div class="painel__quem">
+      <img src="/img/logo-pyran.svg" width="60" height="56" alt="" decoding="async" />
+      <p><strong>Djhone Fernandes</strong><span>Arquiteto e urbanista · Direção criativa</span></p>
+    </div>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Estudo e Croqui">
+        <span class="botao__txt">Falar sobre esta área</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="area-marcenaria">
+  <figure class="foto painel__foto"><img src="/img/pyran/quarto-armarios.webp" width="1280" height="720" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Área de atuação</p>
+    <h2 class="painel__titulo">Marcenaria Sob Medida</h2>
+    <p class="texto">Armários, painéis, cabeceiras e estantes desenhados folha por folha com ferragens corretas, pontos elétricos ocultos e encaixe limpo na arquitetura.</p>
+    <h3 class="rotulo painel__sub">Do que cuidamos</h3>
+    <ul class="painel__lista">
+      <li>Detalhamento executivo de armários, closets e cozinhas</li>
+      <li>Seleção de lâminas naturais, palhinhas e lacas</li>
+      <li>Integração de iluminação LED em nichos e prateleiras</li>
+      <li>Conferência de medidas no local após reboco e piso</li>
+    </ul>
+    <div class="painel__quem">
+      <img src="/img/logo-pyran.svg" width="60" height="56" alt="" decoding="async" />
+      <p><strong>Djhone Fernandes</strong><span>Arquiteto e urbanista · Direção criativa</span></p>
+    </div>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Marcenaria Sob Medida">
+        <span class="botao__txt">Falar sobre esta área</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="area-urbanismo">
+  <figure class="foto painel__foto"><img src="/img/condominio-aereo.webp" width="1664" height="555" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Área de atuação</p>
+    <h2 class="painel__titulo">Urbanismo e Implantação</h2>
+    <p class="texto">Planejamento de lotes amplos, condomínios horizontais e áreas de transição onde infraestrutura, paisagem e privacidade caminham juntas.</p>
+    <h3 class="rotulo painel__sub">Do que cuidamos</h3>
+    <ul class="painel__lista">
+      <li>Parcelamento e leitura de curvas de nível</li>
+      <li>Desenho de acessos, calçadas e áreas comuns</li>
+      <li>Estratégias de drenagem, permeabilidade e sombreamento</li>
+      <li>Diretrizes construtivas e identidade arquitetônica</li>
+    </ul>
+    <div class="painel__quem">
+      <img src="/img/logo-pyran.svg" width="60" height="56" alt="" decoding="async" />
+      <p><strong>Djhone Fernandes</strong><span>Arquiteto e urbanista · Direção criativa</span></p>
+    </div>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Urbanismo e Implantação">
+        <span class="botao__txt">Falar sobre esta área</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="area-obra">
+  <figure class="foto painel__foto"><img src="/img/pyran/quarto-estar.webp" width="1280" height="720" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Área de atuação</p>
+    <h2 class="painel__titulo">Gestão e Obra</h2>
+    <p class="texto">Acompanhamento próximo no canteiro para garantir que cortes, paginações, forros e marcenaria saiam exatamente como especificados em projeto.</p>
+    <h3 class="rotulo painel__sub">Do que cuidamos</h3>
+    <ul class="painel__lista">
+      <li>Compatibilização de projetos antes da execução</li>
+      <li>Cronograma de compras e entrada de fornecedores</li>
+      <li>Vistorias técnicas com registro fotográfico e ajustes</li>
+      <li>Entrega final revisada ponto a ponto</li>
+    </ul>
+    <div class="painel__quem">
+      <img src="/img/logo-pyran.svg" width="60" height="56" alt="" decoding="async" />
+      <p><strong>Djhone Fernandes</strong><span>Arquiteto e urbanista · Direção criativa</span></p>
+    </div>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Gestão e Obra">
+        <span class="botao__txt">Falar sobre esta área</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="estudo-interiores">
+  <figure class="foto painel__foto"><img src="/img/pyran/quarto-cama.webp" width="1280" height="720" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Estudo · Interiores</p>
+    <h2 class="painel__titulo">Suíte principal em linho, nogueira e luz quente</h2>
+    <p class="texto painel__abre">Quando os materiais certos encontram uma iluminação bem controlada, o dormitório ganha silêncio visual sem perder acolhimento.</p>
+    <h3 class="painel__parte">Paleta tátil e neutra</h3>
+    <p class="texto">Papéis texturizados em trama natural, cabeceira estofada em linho e marcenaria em nogueira natural com palhinha sextavada criam camadas suaves que envelhecem bem.</p>
+    <h3 class="painel__parte">Camadas de luz</h3>
+    <p class="texto">Em vez de um único ponto central forte, combinamos arandelas lineares em temperatura quente (2700K), abajures baixos e iluminação embutida recuada.</p>
+    <p class="painel__nota">Estudo autoral PYRAN · Direção de Djhone Fernandes.</p>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Estudo — Suíte Principal">
+        <span class="botao__txt">Conversar sobre um projeto assim</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="estudo-processo">
+  <figure class="foto painel__foto"><img src="/img/pyran/casa-patio-croqui.webp" width="864" height="1152" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Processo · 4 etapas</p>
+    <h2 class="painel__titulo">Como organizamos o projeto do croqui à obra</h2>
+    <p class="texto painel__abre">Separar decisões estratégicas das definições técnicas evita retrabalho no canteiro e dá previsibilidade financeira desde o primeiro mês.</p>
+    <h3 class="painel__parte">1. Estudo preliminar (15 dias)</h3>
+    <p class="texto">Leitura do espaço, briefing com quem mora e definição da planta de layout e setorização.</p>
+    <h3 class="painel__parte">2. Anteprojeto e maquete</h3>
+    <p class="texto">Perspectivas realistas e validação dos volumes, cores, iluminação e peças principais.</p>
+    <h3 class="painel__parte">3. Executivo completo (45 dias)</h3>
+    <p class="texto">Pranchas técnicas com todas as cotas de elétrica, hidráulica, forro, paginações e detalhamento de marcenaria para execução precisa.</p>
+    <p class="painel__nota">Os prazos variam conforme metragem e complexidade do escopo.</p>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Entender Etapas de Projeto">
+        <span class="botao__txt">Solicitar proposta de projeto</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="estudo-residencial">
+  <figure class="foto painel__foto"><img src="/img/casa-patio.webp" width="1200" height="1320" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Estudo · Arquitetura</p>
+    <h2 class="painel__titulo">Residência térrea aberta para o jardim e piscina</h2>
+    <p class="texto painel__abre">A casa em U protege a intimidade dos quartos e transforma o pátio central arborizado no verdadeiro centro de convivência.</p>
+    <h3 class="painel__parte">Abertura e ventilação</h3>
+    <p class="texto">Caixilhos do piso ao teto recolhem por completo, integrando estar, jantar e cozinha à área externa sob beirais protetores contra sol forte.</p>
+    <h3 class="painel__parte">Continuidade de materiais</h3>
+    <p class="texto">Piso em travertino contínuo e forros de madeira conduzem o olhar do jardim interno direto para a paisagem natural do entorno.</p>
+    <p class="painel__nota">Estudo autoral PYRAN · Direção de Djhone Fernandes.</p>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Projeto Residencial">
+        <span class="botao__txt">Falar sobre projeto residencial</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>
+
+<template data-painel="estudo-marcenaria">
+  <figure class="foto painel__foto"><img src="/img/pyran/quarto-recanto.webp" width="1280" height="720" alt="" decoding="async" /></figure>
+  <div class="painel__texto">
+    <p class="rotulo">Estudo · Detalhamento</p>
+    <h2 class="painel__titulo">Recanto de leitura e mobiliário orgânico na janela</h2>
+    <p class="texto painel__abre">Pequenos cantos bem resolvidos ampliam o uso diário do quarto sem comprometer a circulação livre entre porta, closet e cama.</p>
+    <h3 class="painel__parte">Proporção do mobiliário</h3>
+    <p class="texto">Poltronas em couro natural e linho off-white se apoiam sobre tapete circular de sisal, aproveitando a luz natural lateral das janelas amplas.</p>
+    <h3 class="painel__parte">Luminária em arco</h3>
+    <p class="texto">O braço longo da luminária de piso cria um ponto de luz focal para leitura sem depender de pontos no forro.</p>
+    <p class="painel__nota">Estudo autoral PYRAN · Direção de Djhone Fernandes.</p>
+    <div class="acoes">
+      <a class="botao" href="#contato" data-assunto="Detalhamento de Interiores">
+        <span class="botao__txt">Falar sobre arquitetura de interiores</span>
+        <span class="botao__seta"><!-- @secao seta --></span>
+      </a>
+    </div>
+  </div>
+</template>

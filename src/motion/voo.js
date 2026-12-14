@@ -1,12 +1,14 @@
 // 01 O voo: sequência de 99 frames WebP sincronizada diretamente ao scroll e ao touch mobile (400vh),
 // com parallax e fade-out do Hero de 0% a 40% e marcos arquitetônicos ao longo do passeio.
-import { reduzido, lenis } from './rolagem.js';
+import { reduzido } from './rolagem.js';
 import { filme } from './filme.js';
 
-export const TELAS = 4; // 400vh define a duração da animação
+export const TELAS = 5; // 400svh de animação + 100svh para a camada seguinte subir em paralaxe sobre o último frame
 
 export function voo() {
   const secao = document.querySelector('[data-voo]');
+  const palco = secao.querySelector('.voo__palco');
+  const escuro = secao.querySelector('.voo__escuro');
   const canvas = secao.querySelector('.voo__tela');
   const heroGroup = document.getElementById('hero-content-group');
   const marcos = [...secao.querySelectorAll('.marco')].map(el => ({
@@ -23,12 +25,16 @@ export function voo() {
   let heroFeito = false;
   let topo = 0;
   let maxScroll = 1;
+  let overlapH = 1;
   let fracSuave = 0;
   let rafId = 0;
+  let foraDeTela = false;
 
   const mede = () => {
     topo = secao.getBoundingClientRect().top + scrollY;
-    maxScroll = Math.max(1, secao.offsetHeight - innerHeight);
+    overlapH = Math.max(1, innerHeight);
+    maxScroll = Math.max(1, secao.offsetHeight - overlapH * 2);
+    foraDeTela = false;
   };
   mede();
   addEventListener('resize', () => {
@@ -93,17 +99,17 @@ export function voo() {
     let translateY = 0;
     let scale = 1;
 
-    if (fraction <= 0.15) {
+    if (fraction <= 0.14) {
       opacity = 1;
-      translateY = fraction * -100;
-    } else if (fraction > 0.15 && fraction < 0.4) {
-      const localFrac = (fraction - 0.15) / 0.25;
+      translateY = fraction * -90;
+    } else if (fraction > 0.14 && fraction < 0.34) {
+      const localFrac = (fraction - 0.14) / 0.2;
       opacity = 1 - localFrac;
-      translateY = 0.15 * -100 - localFrac * 150;
+      translateY = 0.14 * -90 - localFrac * 120;
       scale = 1 - localFrac * 0.05;
     } else {
       opacity = 0;
-      translateY = -300;
+      translateY = -140;
       scale = 0.95;
     }
 
@@ -116,6 +122,13 @@ export function voo() {
       f.mostra(0);
       return;
     }
+
+    const abaixoDoHero = scrollY > topo + secao.offsetHeight + 120;
+    if (abaixoDoHero && foraDeTela && !imediato) {
+      rafId = 0;
+      return;
+    }
+    if (!abaixoDoHero) foraDeTela = false;
 
     const alvo = getScrollFraction();
     if (imediato || reduzido()) {
@@ -133,6 +146,21 @@ export function voo() {
     marca(indice(fracSuave), imediato || reduzido());
     aplicaHeroParallax(fracSuave);
 
+    // Transição em paralaxe: apenas transform + opacity (100% compositor GPU)
+    if (palco && !reduzido()) {
+      const sobra = Math.max(0, Math.min(1, (scrollY - topo - maxScroll) / overlapH));
+      const escala = 1 - sobra * 0.04;
+      const desloca = sobra * -28;
+      palco.style.transform = `translate3d(0, ${desloca.toFixed(1)}px, 0) scale(${escala.toFixed(4)})`;
+      if (escuro) escuro.style.opacity = (sobra * 0.42).toFixed(3);
+    }
+
+    if (abaixoDoHero && fracSuave === 1 && !imediato) {
+      foraDeTela = true;
+      rafId = 0;
+      return;
+    }
+
     if (!imediato && Math.abs(alvo - fracSuave) >= 0.0005) {
       rafId = requestAnimationFrame(() => atualiza(false));
     } else {
@@ -147,19 +175,6 @@ export function voo() {
   addEventListener('scroll', dispara, { passive: true });
   addEventListener('touchmove', dispara, { passive: true });
   addEventListener('touchend', dispara, { passive: true });
-
-  // Links internos (#contato, #topo, etc.)
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = a.getAttribute('href').slice(1);
-    const alvoEl = id && document.getElementById(id);
-    if (!alvoEl) return;
-    e.preventDefault();
-    const px = id === 'topo' ? 0 : alvoEl.getBoundingClientRect().top + scrollY;
-    if (lenis) lenis.scrollTo(px, { duration: 1.1 });
-    else scrollTo({ top: px, behavior: 'smooth' });
-  });
 
   return f;
 }

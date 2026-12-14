@@ -1,0 +1,219 @@
+/* Estudos em destaque / Conteúdo */
+.conteudo {
+  padding-top: 0;
+}
+
+.conteudo__grade {
+  padding-top: calc(104 * var(--su));
+}
+
+.conteudo__agua {
+  left: calc(50% - 310 * var(--su));
+  top: calc(20 * var(--su));
+}
+
+.conteudo__foto {
+  left: 56%;
+  height: calc(460 * var(--su));
+}
+
+.conteudo__texto {
+  position: relative;
+  z-index: 1;
+  width: 50%;
+}
+
+.conteudo .titulo {
+  margin-bottom: calc(26 * var(--su));
+}
+
+.conteudo .acoes {
+  margin-top: calc(32 * var(--su));
+}
+
+.conteudo__rotulo {
+  margin-top: calc(56 * var(--su));
+}
+
+.conteudo__lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(16 * var(--su));
+  margin-top: calc(20 * var(--su));
+}
+
+.artigo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-peca);
+  background: var(--cartao);
+  border: 1px solid var(--folha-borda);
+  overflow: hidden;
+  transition: background-color var(--dur-m) var(--sai-ref), box-shadow var(--dur-m) var(--sai-ref);
+}
+
+.artigo__foto {
+  height: calc(120 * var(--su));
+}
+
+.artigo__foto > img {
+  top: 0;
+  height: 100%;
+  transition: transform 1.2s var(--sai-ref);
+}
+
+.artigo__corpo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(14 * var(--su));
+  padding: calc(18 * var(--su)) calc(18 * var(--su)) calc(20 * var(--su)) calc(20 * var(--su));
+}
+
+.artigo__tema {
+  letter-spacing: 0.2em;
+  color: var(--fg-3);
+}
+
+.artigo__titulo {
+  margin-top: calc(6 * var(--su));
+  font: 600 calc(15.5 * var(--su)) / 1.32 var(--texto);
+  letter-spacing: -0.008em;
+  color: var(--fg);
+}
+
+.artigo__abre {
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.artigo__abre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.artigo__abre:focus-visible {
+  outline: none;
+}
+
+.artigo:has(.artigo__abre:focus-visible) {
+  outline: 2px solid var(--metal);
+  outline-offset: 3px;
+}
+
+.artigo__seta {
+  width: calc(36 * var(--su));
+  height: calc(36 * var(--su));
+}
+
+.artigo__seta .seta__ic {
+  width: calc(16 * var(--su));
+  height: calc(16 * var(--su));
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .artigo:hover {
+  background: #ffffff;
+  box-shadow: 0 calc(20 * var(--su)) calc(42 * var(--su)) calc(-24 * var(--su)) rgb(var(--tinta-rgb) / 0.35);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .artigo:hover .artigo__foto > img {
+  transform: scale(1.07);
+}
+
+.artigo:has(.artigo__abre:active),
+.artigo:has(.artigo__abre.tocado) {
+  background: #ffffff;
+}
+
+.artigo:has(.artigo__abre:active) .artigo__seta,
+.artigo:has(.artigo__abre.tocado) .artigo__seta {
+  transform: scale(0.92);
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+@media (max-width: 1099px) and (min-width: 900px) {
+  .conteudo__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .conteudo {
+    padding-top: 0;
+  }
+
+  .conteudo__grade {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+
+  .conteudo__agua {
+    display: block;
+    width: calc(280 * var(--su));
+    left: auto;
+    right: calc(-90 * var(--su));
+    top: calc(24 * var(--su));
+  }
+
+  .conteudo__foto {
+    position: relative;
+    left: auto;
+    height: calc(230 * var(--su));
+    margin: 0 calc(-1 * var(--ms)) 0 calc(48 * var(--su));
+  }
+
+  .conteudo__texto {
+    width: auto;
+    margin-top: calc(40 * var(--su));
+  }
+
+  .conteudo .titulo {
+    margin-bottom: calc(20 * var(--su));
+  }
+
+  .conteudo .acoes {
+    margin-top: calc(24 * var(--su));
+  }
+
+  .conteudo .acoes .botao {
+    width: 100%;
+  }
+
+  .conteudo__rotulo {
+    margin-top: calc(40 * var(--su));
+  }
+
+  .conteudo__lista {
+    grid-template-columns: 1fr;
+    gap: calc(10 * var(--su));
+    margin-top: calc(16 * var(--su));
+  }
+
+  .artigo {
+    flex-direction: row;
+  }
+
+  .artigo__foto {
+    flex: none;
+    width: calc(92 * var(--su));
+    height: auto;
+    min-height: calc(94 * var(--su));
+  }
+
+  .artigo__corpo {
+    padding: calc(14 * var(--su)) calc(14 * var(--su)) calc(14 * var(--su)) calc(16 * var(--su));
+  }
+
+  .artigo__titulo {
+    font-size: calc(15.5 * var(--su));
+  }
+}

@@ -1,9 +1,9 @@
-// Loader estilo Nook sincronizado com o pré-carregamento dos 99 frames (0% → 100%)
+// Loader estilo Nook sincronizado com o pré-carregamento progressivo dos frames
 // com abertura ampliada e dramática: arco fino → preenchimento PYRAN → portal ampliado para o croqui → quarto real.
 import { lenis, reduzido } from './rolagem.js';
 
 const DUR_TRACO = 950;
-const TETO = 18000;
+const TETO = 10000;
 
 export function carga(f) {
   const el = document.querySelector('[data-carga]');
@@ -13,9 +13,9 @@ export function carga(f) {
 
   if (!el) {
     croqui?.remove();
+    html.classList.remove('is-carregando');
     html.classList.add('is-pronta');
     body.classList.add('loaded');
-    body.style.overflowY = 'auto';
     dispatchEvent(new Event('pyran:pronta'));
     return;
   }
@@ -36,13 +36,14 @@ export function carga(f) {
 
   if (f) {
     f.aoCarregar = (n, total) => {
-      if (!total) return;
-      alvo = Math.max(alvo, Math.min(1, n / total));
+      const meta = f.metaInicial || total;
+      if (!meta) return;
+      alvo = Math.max(alvo, Math.min(1, n / meta));
     };
   }
 
   const pronto = Promise.all([
-    f?.primeiro ?? Promise.resolve(),
+    f?.inicial ?? f?.primeiro ?? Promise.resolve(),
     document.fonts?.ready ?? Promise.resolve(),
     croquiPronto,
   ]);
@@ -61,7 +62,6 @@ export function carga(f) {
       html.classList.remove('is-carregando');
       html.classList.add('is-pronta');
       body.classList.add('loaded');
-      body.style.overflowY = 'auto';
       lenis?.start();
       dispatchEvent(new Event('pyran:pronta'));
       el.remove();
@@ -81,7 +81,6 @@ export function carga(f) {
         html.classList.remove('is-carregando');
         html.classList.add('is-pronta');
         body.classList.add('loaded');
-        body.style.overflowY = 'auto';
         lenis?.start();
         dispatchEvent(new Event('pyran:pronta'));
       }, 950);

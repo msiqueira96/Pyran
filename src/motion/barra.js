@@ -19,6 +19,23 @@ export function barra() {
   let inicioY = 0;
   let inicioScroll = 0;
 
+  let docH = 0;
+  let winH = 0;
+  let trilhaH = 0;
+  let maxScroll = 1;
+  let claraTop = Infinity;
+
+  function medeBarra() {
+    docH = document.documentElement.scrollHeight;
+    winH = innerHeight;
+    trilhaH = trilha.clientHeight;
+    maxScroll = Math.max(1, docH - winH);
+    if (clara) {
+      claraTop = clara.getBoundingClientRect().top + scrollY;
+    }
+    acorda();
+  }
+
   function mostra(temporario) {
     el.classList.add('is-visivel');
     clearTimeout(timer);
@@ -30,10 +47,6 @@ export function barra() {
   }
 
   function atualiza() {
-    const docH = document.documentElement.scrollHeight;
-    const winH = innerHeight;
-    const maxScroll = Math.max(1, docH - winH);
-    const trilhaH = trilha.clientHeight;
     if (docH <= winH + 2 || trilhaH <= 0) {
       polegar.style.height = '0px';
       return false;
@@ -47,15 +60,18 @@ export function barra() {
     polegar.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
 
     if (clara) {
-      el.classList.toggle('is-clara', clara.getBoundingClientRect().top <= winH * 0.5);
+      el.classList.toggle('is-clara', claraTop - scrollY <= winH * 0.5);
     }
     return false;
   }
 
+  medeBarra();
   rolagem(atualiza);
 
+  new ResizeObserver(medeBarra).observe(document.body);
   addEventListener('scroll', () => mostra(true), { passive: true });
-  addEventListener('resize', acorda, { passive: true });
+  addEventListener('resize', medeBarra, { passive: true });
+  addEventListener('load', medeBarra, { once: true });
 
   addEventListener(
     'pointermove',
@@ -83,10 +99,6 @@ export function barra() {
 
   polegar.addEventListener('pointermove', e => {
     if (!arrastando) return;
-    const docH = document.documentElement.scrollHeight;
-    const winH = innerHeight;
-    const maxScroll = Math.max(1, docH - winH);
-    const trilhaH = trilha.clientHeight;
     const polegarH = Math.max(36, (winH / docH) * trilhaH);
     const livre = Math.max(1, trilhaH - polegarH);
     const destino = Math.max(
@@ -114,8 +126,6 @@ export function barra() {
   trilha.addEventListener('pointerdown', e => {
     if (e.target === polegar || e.button !== 0) return;
     const r = trilha.getBoundingClientRect();
-    const docH = document.documentElement.scrollHeight;
-    const maxScroll = Math.max(1, docH - innerHeight);
     const p = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
     const destino = p * maxScroll;
     if (lenis) lenis.scrollTo(destino, { immediate: true, force: true });

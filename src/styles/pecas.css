@@ -1,0 +1,402 @@
+/* Peças que se repetem: ícones, marca d'água pirâmide PYRAN, botão com brilho metálico, elo, seta redonda, vidro, foto com paralaxe, números e passos do carrossel. */
+
+/* ── desenhos de linha ── */
+.ic {
+  flex: none;
+  width: calc(24 * var(--su));
+  height: calc(24 * var(--su));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ic--cheio {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ── marca d'água da pirâmide PYRAN no fundo das seções ── */
+.agua {
+  position: absolute;
+  z-index: 0;
+  width: calc(520 * var(--su));
+  aspect-ratio: 40 / 37;
+  pointer-events: none;
+  user-select: none;
+}
+
+.agua img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.055;
+  transition: opacity 1.4s var(--sai-ref), transform 1.6s var(--sai-ref);
+}
+
+.s-noite .agua img {
+  opacity: 0.065;
+  filter: brightness(2.4);
+}
+
+html.js:not(.sem-entrada) .agua img {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+html.js:not(.sem-entrada) .agua.visto img {
+  opacity: 0.055;
+  transform: scale(1);
+}
+
+html.js:not(.sem-entrada) .s-noite .agua.visto img {
+  opacity: 0.065;
+}
+
+/* ── botão pill com brilho metálico e dupla seta ── */
+.botao {
+  --bt-bg: var(--fg);
+  --bt-fg: var(--sobre-fg);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(26 * var(--su));
+  height: calc(52 * var(--su));
+  padding: 0 calc(20 * var(--su)) 0 calc(28 * var(--su));
+  border-radius: 999px;
+  background: var(--bt-bg);
+  color: var(--bt-fg);
+  font: 500 calc(15.5 * var(--su)) / 1 var(--texto);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform var(--dur-s) var(--sai-ref), box-shadow var(--dur-m) var(--sai-ref);
+}
+
+.botao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--metal) 42%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.9s var(--sai-ref);
+}
+
+.botao__txt {
+  transition: transform var(--dur-m) var(--sai-ref);
+}
+
+.botao__seta,
+.seta__ic {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  width: calc(22 * var(--su));
+  height: calc(22 * var(--su));
+}
+
+.botao__seta .ic,
+.seta__ic .ic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--dur-m) var(--sai-ref);
+}
+
+.botao__seta .ic + .ic,
+.seta__ic .ic + .ic {
+  transform: translateX(-130%);
+}
+
+.botao--claro {
+  --bt-bg: var(--claro);
+  --bt-fg: var(--tinta);
+}
+
+.botao--escuro {
+  --bt-bg: var(--tinta);
+  --bt-fg: var(--claro);
+}
+
+.botao--suave {
+  --bt-bg: var(--papel-3);
+  --bt-fg: var(--tinta);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .botao:hover::before {
+  transform: translateX(110%);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .botao:hover .botao__txt {
+  transform: translateX(calc(3 * var(--su)));
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .botao:hover .botao__seta .ic,
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .seta:hover .seta__ic .ic,
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) [data-seta]:hover .seta__ic .ic {
+  transform: translateX(130%);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .botao:hover .botao__seta .ic + .ic,
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .seta:hover .seta__ic .ic + .ic,
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) [data-seta]:hover .seta__ic .ic + .ic {
+  transform: none;
+}
+
+.botao:active,
+.botao.tocado {
+  transform: scale(0.972);
+}
+
+.botao:focus-visible {
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* ── elo: link de apoio com ícone quadrado e linha ── */
+.elo {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(14 * var(--su));
+  font-size: calc(15.5 * var(--su));
+  color: var(--fg);
+}
+
+.elo__ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(40 * var(--su));
+  height: calc(40 * var(--su));
+  border-radius: calc(11 * var(--su));
+  border: 1px solid rgb(var(--fg-rgb) / 0.28);
+  color: var(--fg-2);
+  transition:
+    background-color var(--dur-s) var(--sai-ref),
+    color var(--dur-s) var(--sai-ref),
+    border-color var(--dur-s) var(--sai-ref);
+}
+
+.elo__ic .ic {
+  width: calc(20 * var(--su));
+  height: calc(20 * var(--su));
+}
+
+.elo__txt {
+  padding-bottom: calc(5 * var(--su));
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  opacity: 0.86;
+  transition: opacity var(--dur-s) var(--sai-ref);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .elo:hover .elo__txt {
+  opacity: 1;
+  animation: elo-linha 0.75s var(--vai);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .elo:hover .elo__ic,
+.elo:active .elo__ic,
+.elo.tocado .elo__ic {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+@keyframes elo-linha {
+  0% {
+    background-size: 100% 1px;
+    background-position: 100% 100%;
+  }
+  45% {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+  46% {
+    background-size: 0% 1px;
+    background-position: 0 100%;
+  }
+  100% {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+}
+
+/* ── seta redonda ── */
+.seta {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(42 * var(--su));
+  height: calc(42 * var(--su));
+  border-radius: 50%;
+  border: 1px solid rgb(var(--fg-rgb) / 0.42);
+  color: var(--fg);
+  transition:
+    background-color var(--dur-s) var(--sai-ref),
+    color var(--dur-s) var(--sai-ref),
+    border-color var(--dur-s) var(--sai-ref),
+    transform var(--dur-s) var(--sai-ref),
+    opacity var(--dur-s);
+}
+
+.seta .seta__ic {
+  width: calc(18 * var(--su));
+  height: calc(18 * var(--su));
+}
+
+.seta--volta .seta__ic {
+  transform: scaleX(-1);
+}
+
+.seta--grande {
+  width: calc(54 * var(--su));
+  height: calc(54 * var(--su));
+}
+
+.seta--grande .seta__ic {
+  width: calc(22 * var(--su));
+  height: calc(22 * var(--su));
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) button.seta:hover,
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) a.seta:hover,
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) [data-seta]:hover .seta {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+button.seta:active,
+[data-seta]:active .seta,
+.tocado > .seta,
+.seta.tocado {
+  transform: scale(0.92);
+}
+
+button.seta:disabled {
+  opacity: 0.32;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ── vidro (otimizado: blur leve no desktop, sem blur abaixo de 768px) ── */
+.vidro {
+  background: rgb(255 255 255 / 0.88);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  backdrop-filter: blur(8px) saturate(1.15);
+  border: 1px solid rgb(255 255 255 / 0.65);
+  color: var(--tinta);
+  box-shadow: 0 calc(18 * var(--su)) calc(42 * var(--su)) calc(-20 * var(--su)) rgb(4 16 43 / 0.25);
+}
+
+.vidro--escuro {
+  background: rgb(4 16 43 / 0.86);
+  border-color: rgb(212 241 249 / 0.22);
+  color: var(--claro);
+}
+
+@media (max-width: 767px) {
+  .vidro,
+  .vidro--escuro {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ── foto com sobra interna para paralaxe sem borda vazia ── */
+.foto {
+  position: relative;
+  overflow: hidden;
+  background: var(--papel-3);
+}
+
+.foto > img {
+  position: absolute;
+  left: 0;
+  top: -7%;
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+  will-change: translate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto > img {
+    top: 0;
+    height: 100%;
+    will-change: auto;
+    translate: none !important;
+  }
+}
+
+.bandeira {
+  position: absolute;
+  top: 0;
+  right: calc(-1 * var(--sangra));
+  border-radius: 0 0 0 var(--r-foto);
+}
+
+/* ── números display ── */
+.numero {
+  font: 400 var(--t-numero) / 0.96 var(--display);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ── passos do carrossel: ‹ 01 ━━── 04 › ── */
+.passos {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--su));
+  font: 500 calc(14 * var(--su)) / 1 var(--texto);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--fg-2);
+}
+
+.passos__n {
+  color: var(--fg);
+  min-width: 2ch;
+}
+
+.passos__linha {
+  position: relative;
+  display: block;
+  width: calc(140 * var(--su));
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(var(--fg-rgb) / 0.22);
+  overflow: hidden;
+}
+
+.passos__linha i {
+  position: absolute;
+  inset: 0;
+  width: var(--fatia, 25%);
+  border-radius: 2px;
+  background: var(--fg);
+  transform: translateX(calc(var(--pos, 0) * 100%));
+  transition: transform var(--dur-m) var(--sai-ref), width var(--dur-m) var(--sai-ref);
+}
+
+.cabeca .rotulo {
+  margin-bottom: calc(18 * var(--su));
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(20 * var(--su)) calc(32 * var(--su));
+}

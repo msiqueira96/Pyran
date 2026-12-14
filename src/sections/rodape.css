@@ -1,34 +1,106 @@
+/* Rodapé PYRAN: fica preso por baixo da última seção (.rodape--por-baixo, src/motion/gruda.js)
+   para revelar em paralaxe com o letreiro WebGL2 Cromo PYRAN estático enquanto #contato sobe. */
 .rodape {
   position: relative;
-  z-index: 2;
-  background: var(--pagina);
-  color: var(--tinta);
+  z-index: 1;
+  background: var(--noite);
+  color: var(--claro);
   border-top: 1px solid var(--fio);
   overflow: hidden;
+  padding-top: clamp(12px, 2svh, 42px);
 }
 
-.rodape__topo {
+.rodape.rodape--por-baixo {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+.rodape__container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.rodape__cabecalho {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: clamp(24px, 3vw, 34px) var(--gutter) clamp(28px, 4vw, 56px);
-  font-size: 14px;
-  line-height: 1.4;
+  gap: 16px;
+  padding-bottom: clamp(10px, 1.5svh, 24px);
+  border-bottom: 1px solid var(--fio);
+  flex-wrap: wrap;
 }
 
-.rodape__links {
+.rodape__cabecalho .botao {
+  height: clamp(38px, 5.2svh, 48px);
+  font-size: clamp(13.5px, 1.8svh, 15px);
+}
+
+.rodape__identidade {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 2.4vw, 32px);
+  gap: clamp(16px, 2.2vw, 26px);
   flex-wrap: wrap;
+}
+
+.rodape__logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--sobre);
+}
+
+.rodape__logo-wrap img {
+  width: 30px;
+  height: auto;
+}
+
+.rodape__tagline {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.rodape__colunas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 32px);
+  padding: clamp(10px, 1.6svh, 26px) 0;
+}
+
+.rodape__col-titulo {
+  margin: 0 0 clamp(4px, 0.7svh, 10px);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.rodape__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.45svh, 7px);
+  font-size: clamp(12px, 1.5svh, 13.5px);
+  line-height: 1.28;
+  color: rgba(238, 246, 251, 0.84);
 }
 
 .rodape__link {
   position: relative;
   display: inline-block;
   padding-bottom: 2px;
-  color: var(--tinta);
+  color: inherit;
 }
 
 .rodape__link::after {
@@ -38,51 +110,116 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background: currentColor;
+  background: var(--metal);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.35s var(--entra);
+  transition: transform 0.35s var(--sai-ref);
 }
 
 @media (hover: hover) {
-  html:not(.is-scrolling) .rodape__link:hover::after {
+  html:not(.is-scrolling):not(.rolando) .rodape__link:hover {
+    color: var(--claro);
+  }
+
+  html:not(.is-scrolling):not(.rolando) .rodape__link:hover::after {
     transform: scaleX(1);
   }
 }
 
-.rodape__nota {
-  margin: 0;
+.rodape__base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(8px, 1.1svh, 14px) 0 clamp(6px, 0.9svh, 14px);
+  border-top: 1px solid var(--fio);
+  font-size: 12px;
   color: var(--tinta-2);
-  text-align: right;
+  flex-wrap: wrap;
 }
 
-.rodape__marca {
+.rodape__copy {
   margin: 0;
-  padding: 0 var(--gutter);
-  font-size: 27.5vw;
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 0.78;
-  color: rgba(212, 241, 249, 0.92);
-  white-space: nowrap;
+}
+
+.rodape__topo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--sobre);
+}
+
+.rodape__topo-btn .seta {
+  width: clamp(28px, 4svh, 36px);
+  height: clamp(28px, 4svh, 36px);
+  transform: rotate(-90deg);
+}
+
+.rodape__topo-btn .seta__ic {
+  width: 15px;
+  height: 15px;
+}
+
+/* Letreiro Cromo PYRAN mantido exatamente no tamanho e posição calibrados */
+.rodape__marca {
+  position: relative;
+  width: 84vw;
+  aspect-ratio: 2.95 / 1;
+  margin: 0 0 -5.2vw calc(var(--gutter) - 2.6vw);
   user-select: none;
-  transform: translateY(0.16em);
+  opacity: 0;
+  transition: opacity 0.6s var(--entra);
+}
+
+.rodape__marca[data-ready] {
+  opacity: 1;
+}
+
+@media (max-width: 860px) {
+  .rodape__colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
-  .rodape__topo {
-    flex-direction: column;
-    align-items: flex-start;
+  .rodape {
+    padding-top: 22px;
+  }
+
+  .rodape__cabecalho {
+    padding-bottom: 14px;
     gap: 12px;
   }
 
-  .rodape__nota {
-    text-align: left;
+  .rodape__colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    padding: 14px 0;
+  }
+
+  .rodape__col-titulo {
+    margin-bottom: 6px;
+  }
+
+  .rodape__lista {
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .rodape__base {
+    padding: 10px 0 12px;
+  }
+
+  .rodape__marca {
+    width: 96vw;
+    margin: 0 0 -5vw calc(var(--gutter) - 3vw);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rodape__link::after {
+  .rodape__link::after,
+  .rodape__topo-btn {
     transition: none !important;
   }
 }

@@ -1,12 +1,14 @@
-// Sequência frame a frame no <canvas> com object-fit: cover, DPR até 2 e pré-carregamento completo
-// de todos os quadros (0001..N) antes de liberar o scroll.
-export function filme({ canvas, base, simultaneos = 8 }) {
+// Sequência frame a frame no <canvas> com object-fit: cover, DPR até 1.5 e carregamento
+// progressivo (coarse-to-fine): destrava após a passada inicial e refina o restante em segundo plano.
+export function filme({ canvas, base, simultaneos = 6 }) {
   const ctx = canvas.getContext('2d', { alpha: false });
   const api = {
     total: 0,
     fps: 24,
     carregados: 0,
+    metaInicial: 0,
     pronto: null,
+    inicial: null,
     primeiro: null,
     aoCarregar: null,
     mostra,
@@ -59,7 +61,7 @@ export function filme({ canvas, base, simultaneos = 8 }) {
   }
 
   function mede() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const w = Math.round((canvas.clientWidth || innerWidth) * dpr);
     const h = Math.round((canvas.clientHeight || innerHeight) * dpr);
     if (w === canvas.width && h === canvas.height) return;
@@ -72,15 +74,48 @@ export function filme({ canvas, base, simultaneos = 8 }) {
   mede();
   new ResizeObserver(mede).observe(canvas);
 
+  function ordemCoarseToFine(total) {
+    const vistos = new Set([0]);
+    const lista = [];
+    const adiciona = i => {
+      if (i >= 0 && i < total && !vistos.has(i)) {
+        vistos.add(i);
+        lista.push(i);
+      }
+    };
+    adiciona(total - 1);
+    for (const passo of [8, 4, 2, 1]) {
+      for (let i = 0; i < total; i += passo) adiciona(i);
+    }
+    return lista;
+  }
+
+  let resolveInicial;
+  const inicialPromise = new Promise(res => {
+    resolveInicial = res;
+  });
+
   const carrega = (url, i) =>
     new Promise(ok => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.src = url;
       const conclui = sucesso => {
-        if (sucesso) imgs[i] = img;
+        if (sucesso) {
+          imgs[i] = img;
+          if (
+            desenhado !== i &&
+            (desenhado < 0 || Math.abs(i - pedido) < Math.abs(desenhado - pedido))
+          ) {
+            drawCover(img);
+            desenhado = i;
+          }
+        }
         api.carregados++;
         api.aoCarregar?.(api.carregados, api.total);
+        if (api.metaInicial > 0 && api.carregados >= api.metaInicial) {
+          resolveInicial();
+        }
         ok();
       };
       img.onload = () => {
@@ -93,32 +128,37 @@ export function filme({ canvas, base, simultaneos = 8 }) {
       img.onerror = () => conclui(false);
     });
 
-  api.primeiro = fetch(`${base}/manifest.json`)
-    .then(r => r.json())
-    .then(async m => {
-      api.total = m.count;
-      api.fps = m.fps || 24;
-      imgs = new Array(m.count);
-      const url = i => `${base}/${String(i + 1).padStart(4, '0')}.${m.ext}`;
+  const manifestReady = fetch(`${base}/manifest.json`).then(r => r.json());
 
-      // Renderiza o primeiro frame imediatamente
-      await carrega(url(0), 0);
-      mede();
-      mostra(0);
+  api.primeiro = manifestReady.then(async m => {
+    api.total = m.count;
+    api.fps = m.fps || 24;
+    api.metaInicial = Math.min(m.count, 25);
+    imgs = new Array(m.count);
+    const url = i => `${base}/${String(i + 1).padStart(4, '0')}.${m.ext}`;
 
-      // Pré-carrega o restante em ordem sequencial com pool paralelo
-      const ordem = [];
-      for (let i = 1; i < m.count; i++) ordem.push(i);
+    // Renderiza o primeiro frame imediatamente e libera is-vivo
+    await carrega(url(0), 0);
+    mede();
+    mostra(0);
 
-      api.pronto = Promise.all(
-        Array.from({ length: simultaneos }, async () => {
-          for (let i; (i = ordem.shift()) !== undefined; ) {
-            await carrega(url(i), i);
-          }
-        })
-      );
-      return api.pronto;
+    // Pré-carrega o restante em ordem coarse-to-fine com pool paralelo
+    const ordem = ordemCoarseToFine(m.count);
+    api.pronto = Promise.all(
+      Array.from({ length: simultaneos }, async () => {
+        for (let i; (i = ordem.shift()) !== undefined; ) {
+          await carrega(url(i), i);
+        }
+      })
+    ).then(() => {
+      resolveInicial();
     });
+
+    if (api.carregados >= api.metaInicial) resolveInicial();
+    return m;
+  });
+
+  api.inicial = api.primeiro.then(() => inicialPromise);
 
   return api;
 }

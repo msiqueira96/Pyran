@@ -1,0 +1,151 @@
+/* Painel de leitura */
+.folha--leitura .folha__painel {
+  width: min(calc(580 * var(--su)), 100%);
+}
+
+.painel__fecha {
+  position: sticky;
+  top: calc(18 * var(--su));
+  z-index: 2;
+  margin: calc(18 * var(--su)) calc(18 * var(--su)) calc(-60 * var(--su)) auto;
+  background: rgb(244 243 239 / 0.9);
+  border-color: rgb(8 27 68 / 0.16);
+  color: var(--tinta);
+}
+
+.painel__fecha .ic {
+  width: calc(18 * var(--su));
+  height: calc(18 * var(--su));
+  transition: transform var(--dur-m) var(--sai-ref);
+}
+
+:where(html:not(.toque):not(.rolando):not(.is-scrolling)) .painel__fecha:hover {
+  background: var(--tinta);
+  color: var(--claro);
+}
+
+.painel__foto {
+  height: calc(260 * var(--su));
+}
+
+.painel__foto > img {
+  top: 0;
+  height: 100%;
+}
+
+.painel__texto {
+  padding: calc(36 * var(--su)) calc(44 * var(--su)) calc(52 * var(--su));
+}
+
+.painel__titulo {
+  margin: calc(12 * var(--su)) 0 calc(20 * var(--su));
+  font: 400 calc(42 * var(--su)) / 0.98 var(--display);
+  letter-spacing: 0.018em;
+  color: var(--tinta);
+  text-wrap: balance;
+}
+
+.painel__abre {
+  font-size: calc(18 * var(--su));
+  line-height: 1.5;
+  color: var(--tinta);
+}
+
+.painel__sub {
+  margin: calc(32 * var(--su)) 0 calc(8 * var(--su));
+}
+
+.painel__lista li {
+  position: relative;
+  padding: calc(14 * var(--su)) 0 calc(14 * var(--su)) calc(28 * var(--su));
+  border-bottom: 1px solid var(--fio);
+  color: var(--tinta);
+  line-height: 1.42;
+}
+
+.painel__lista li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(14 * var(--su) + 0.62em);
+  width: calc(14 * var(--su));
+  height: 1.5px;
+  background: var(--metal-escuro);
+}
+
+.painel__parte {
+  margin: calc(28 * var(--su)) 0 calc(8 * var(--su));
+  font: 600 calc(19 * var(--su)) / 1.25 var(--texto);
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.painel__nota {
+  margin-top: calc(26 * var(--su));
+  padding-top: calc(18 * var(--su));
+  border-top: 1px solid var(--fio);
+  font-size: calc(13.5 * var(--su));
+  color: var(--fg-3);
+}
+
+.painel__quem {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--su));
+  margin-top: calc(30 * var(--su));
+  padding: calc(14 * var(--su));
+  border-radius: var(--r-peca);
+  background: var(--papel-3);
+}
+
+.painel__quem img {
+  width: calc(44 * var(--su));
+  height: auto;
+}
+
+.painel__quem p {
+  display: grid;
+  gap: calc(2 * var(--su));
+  font-size: var(--t-menor);
+  color: var(--fg-2);
+}
+
+.painel__quem strong {
+  font-weight: 600;
+  font-size: calc(16 * var(--su));
+  color: var(--tinta);
+}
+
+.painel .acoes {
+  margin-top: calc(30 * var(--su));
+}
+
+@media (max-width: 899px) {
+  .folha--leitura .folha__painel {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 92svh;
+    border-radius: calc(22 * var(--su)) calc(22 * var(--su)) 0 0;
+    transform: translate3d(0, 100%, 0);
+  }
+
+  .painel__foto {
+    height: calc(190 * var(--su));
+  }
+
+  .painel__texto {
+    padding: calc(26 * var(--su)) 22px calc(38 * var(--su));
+  }
+
+  .painel__titulo {
+    font-size: calc(34 * var(--su));
+  }
+
+  .painel__abre {
+    font-size: calc(16.5 * var(--su));
+  }
+
+  .painel .acoes .botao {
+    width: 100%;
+  }
+}

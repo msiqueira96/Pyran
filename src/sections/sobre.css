@@ -1,0 +1,138 @@
+/* Sobre nós — sobe sobre o último quadro do Motion Hero em cortina */
+.sobre {
+  margin-top: -100svh;
+  border-radius: var(--raio-folha) var(--raio-folha) 0 0;
+  box-shadow: 0 -28px 72px rgb(4 16 43 / 0.56);
+}
+
+.sobre__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(620 * var(--su));
+  gap: calc(76 * var(--su));
+  align-items: center;
+}
+
+.sobre__texto {
+  position: relative;
+  z-index: 1;
+}
+
+.sobre .titulo {
+  margin-bottom: calc(30 * var(--su));
+}
+
+.sobre .acoes {
+  margin-top: calc(38 * var(--su));
+}
+
+.sobre__agua {
+  left: calc(50% - 330 * var(--su));
+  top: calc(34 * var(--su));
+}
+
+.sobre__quadro {
+  position: relative;
+}
+
+.sobre__foto {
+  height: calc(580 * var(--su));
+  border-radius: var(--r-foto);
+}
+
+.sobre__numeros {
+  position: absolute;
+  inset: auto calc(16 * var(--su)) calc(16 * var(--su));
+  display: grid;
+  grid-template-columns: 0.85fr 0.95fr 1.2fr;
+  padding: calc(22 * var(--su)) 0;
+  border-radius: var(--r-cartao);
+}
+
+.sobre__numeros li {
+  display: grid;
+  align-content: center;
+  gap: calc(6 * var(--su));
+  padding: 0 calc(22 * var(--su));
+  border-left: 1px solid rgb(var(--tinta-rgb) / 0.16);
+}
+
+.sobre__numeros li:first-child {
+  border-left: 0;
+}
+
+.sobre__numeros .rotulo {
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: rgb(var(--tinta-rgb) / 0.72);
+  line-height: 1.45;
+}
+
+.sobre__numeros .numero {
+  color: var(--tinta);
+}
+
+.numero--frase {
+  font-size: calc(28 * var(--su));
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: calc(2 * var(--su)) 0;
+}
+
+@media (max-width: 899px) {
+  .sobre__grade {
+    grid-template-columns: 1fr;
+    gap: calc(40 * var(--su));
+  }
+
+  .sobre .titulo {
+    margin-bottom: calc(22 * var(--su));
+  }
+
+  .sobre .acoes {
+    margin-top: calc(28 * var(--su));
+  }
+
+  .sobre__agua {
+    width: calc(320 * var(--su));
+    left: auto;
+    right: calc(-110 * var(--su));
+    top: calc(40 * var(--su));
+  }
+
+  .sobre__foto {
+    height: calc(320 * var(--su));
+  }
+
+  .sobre__numeros {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr 1fr;
+    margin: calc(-48 * var(--su)) calc(12 * var(--su)) 0;
+    padding: calc(4 * var(--su)) 0;
+  }
+
+  .sobre__numeros li {
+    align-content: start;
+    gap: calc(5 * var(--su));
+    padding: calc(16 * var(--su)) calc(18 * var(--su));
+  }
+
+  .sobre__numeros li:first-child {
+    align-content: center;
+  }
+
+  .sobre__numeros li:nth-child(3) {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid rgb(var(--tinta-rgb) / 0.14);
+  }
+
+  .sobre__numeros .rotulo {
+    letter-spacing: 0.12em;
+  }
+
+  .numero--frase {
+    font-size: calc(24 * var(--su));
+  }
+}
